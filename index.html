@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kinderly | 만 4~6세 국제학교·영어유치원 워크북</title>
   <meta name="description" content="만 4~6세 국제학교·영어유치원 아이를 위한 워크북. 평가 연계, 교육과정, 심화 영어, 사고력, 입학·방학 준비 다섯 시리즈 50권." />
+  <link rel="canonical" href="https://kinderlyprep.com/" />
+
+  <!-- 카카오톡·SNS 링크 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kinderly" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://kinderlyprep.com/" />
+  <meta property="og:title" content="Kinderly | 아이의 첫 교실을 위한 작은 서재" />
+  <meta property="og:description" content="만 4~6세 국제학교·영어유치원 워크북 50권. 평가 연계, 교육과정, 심화 영어, 사고력, 입학 준비 세트." />
+  <meta property="og:image" content="https://kinderlyprep.com/assets/img/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://kinderlyprep.com/assets/img/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kinderly — 아이의 첫 교실을 위한 작은 서재" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kinderly | 아이의 첫 교실을 위한 작은 서재" />
+  <meta name="twitter:description" content="만 4~6세 국제학교·영어유치원 워크북 50권." />
+  <meta name="twitter:image" content="https://kinderlyprep.com/assets/img/og-image.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -20,8 +40,9 @@
         <span class="logo__block">K</span><span class="logo__text">inderly</span>
       </a>
       <nav class="nav__links" aria-label="주요 메뉴">
+        <a href="#sets">세트</a>
         <a href="#series">시리즈</a>
-        <a href="#shop">전체 교재</a>
+        <a href="#shop">낱권</a>
         <a href="#guide">나이별로 보기</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
@@ -42,7 +63,7 @@
           <h1>아이의 첫 교실을 위한<br /><span class="mark">작은 서재</span></h1>
           <p class="hero__lead">MAP, Star, WIDA 같은 학교 평가부터 파닉스, 사고력, 입학 준비까지. 아이 나이와 다니는 학교에 맞춰 고를 수 있도록 50권을 다섯 시리즈로 나눴습니다.</p>
           <div class="hero__cta">
-            <a href="#shop" class="btn">교재 고르기</a>
+            <a href="#sets" class="btn">세트로 고르기</a>
             <a href="#guide" class="link">우리 아이 나이로 찾기 →</a>
           </div>
         </div>
@@ -61,6 +82,17 @@
       </div>
     </section>
 
+    <!-- SETS -->
+    <section class="section section--sets" id="sets">
+      <div class="wrap">
+        <div class="head">
+          <h2>세트로 고르기</h2>
+          <p>함께 푸는 책을 묶었습니다. 낱권으로 살 때보다 15~20% 낮고, 모든 주문은 무료로 보내 드려요.</p>
+        </div>
+        <div class="sets" id="setGrid"></div>
+      </div>
+    </section>
+
     <!-- SERIES -->
     <section class="section" id="series">
       <div class="wrap">
@@ -76,7 +108,7 @@
     <section class="section section--paper" id="shop">
       <div class="wrap">
         <div class="shop-head">
-          <h2>전체 교재 <span class="count">50</span></h2>
+          <h2>낱권 <span class="count">50</span></h2>
           <label class="search">
             <span class="sr">교재 검색</span>
             <input type="search" id="search" placeholder="MAP, 파닉스, Cambridge…" />
@@ -121,6 +153,7 @@
             <button role="tab" data-age="5" aria-selected="false"><b>5</b><span>K</span></button>
             <button role="tab" data-age="6" aria-selected="false"><b>6</b><span>K → G1</span></button>
           </div>
+          <div class="age-set" id="ageSet"></div>
         </div>
         <ol class="roadmap" id="roadmap"></ol>
       </div>
@@ -192,7 +225,7 @@
     <div class="wrap footer__inner">
       <a href="#top" class="logo logo--light"><span class="logo__block">K</span><span class="logo__text">inderly</span></a>
       <nav class="footer__links" aria-label="푸터 메뉴">
-        <a href="#series">시리즈</a><a href="#shop">전체 교재</a><a href="#guide">나이별로 보기</a><a href="#faq">자주 묻는 질문</a>
+        <a href="#sets">세트</a><a href="#series">시리즈</a><a href="#shop">낱권</a><a href="#guide">나이별로 보기</a><a href="#faq">자주 묻는 질문</a>
       </nav>
     </div>
     <div class="wrap footer__legal">
@@ -220,6 +253,7 @@
       </div>
       <div class="drawer__items" id="cartItems"></div>
       <div class="drawer__foot">
+        <dl class="drawer__rows"><dt>상품</dt><dd id="cartSub">0원</dd><dt>배송비</dt><dd id="cartShip">—</dd></dl>
         <div class="drawer__sum"><span>합계</span><strong id="cartTotal">0원</strong></div>
         <p class="drawer__note" id="cartBundle"></p>
         <button class="btn btn--block" id="checkout">주문 문의하기</button>

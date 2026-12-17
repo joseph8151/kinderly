@@ -4,6 +4,7 @@
   var CATS = window.KINDERLY_CATEGORIES;
   var PRODUCTS = window.KINDERLY_PRODUCTS;
   var SPECS = window.KINDERLY_SPECS;
+  var SHIP = window.KINDERLY_SHIPPING;
   var catById = {};
   CATS.forEach(function (c) { catById[c.id] = c; });
 
@@ -18,6 +19,34 @@
     p.spec = SPECS[p.cat];
     byId[p.id] = p;
   });
+
+  // 세트: 세트가 = 낱권 정가 합 × (1 - 할인율), 10,000원 단위 버림
+  var SETS = [];
+  var setById = {};
+  function makeSet(def) {
+    var ids = def.ids || PRODUCTS.filter(function (p) { return p.cat === def.series; }).map(function (p) { return p.id; });
+    var list = ids.map(function (id) { return byId[id]; });
+    var listPrice = list.reduce(function (n, p) { return n + p.spec.price; }, 0);
+    var set = {
+      id: def.id, name: def.name, ko: def.ko, desc: def.desc, ids: ids, books: list,
+      listPrice: listPrice, price: Math.floor(listPrice * (1 - def.discount) / 10000) * 10000,
+      age: def.age || [Math.min.apply(null, list.map(function (p) { return p.age[0]; })), Math.max.apply(null, list.map(function (p) { return p.age[1]; }))],
+      kind: def.kind || (def.series ? 'series' : 'theme')
+    };
+    set.off = Math.round((1 - set.price / set.listPrice) * 100);
+    setById[set.id] = set;
+    return set;
+  }
+  function setsWith(pid) { return SETS.filter(function (s) { return s.ids.indexOf(pid) !== -1; }); }
+
+  // 장바구니 키는 낱권 id 또는 세트 id
+  function item(key) {
+    var st = setById[key];
+    if (st) return { name: st.name, sub: st.ko + ' · ' + st.ids.length + '권', price: st.price, code: 'SET', color: '#1E2B2A' };
+    var p = byId[key];
+    if (!p) return null;
+    return { name: p.name, sub: ageText(p.age), price: p.spec.price, code: p.code, color: catById[p.cat].color };
+  }
 
   // 내부 출시 우선순위는 화면에 그대로 보이지 않고 정렬과 BEST 표시에만 쓴다
   var RANK = { top: 0, high: 1, mid: 2 };
@@ -151,6 +180,51 @@
     $('#resultCount').innerHTML = (parts.length ? parts.join(' · ') + ' — ' : '') + list.length + '권';
   }
 
+  /* ---------- Sets ---------- */
+  function spines(st, max) {
+    return st.books.slice(0, max).map(function (p, i) {
+      return '<i style="background:' + catById[p.cat].color + ';width:' + (78 + ((i * 37) % 22)) + '%"></i>';
+    }).join('');
+  }
+  function renderSets() {
+    var order = ['age', 'theme', 'series'];
+    var list = SETS.slice().sort(function (a, b) { return order.indexOf(a.kind) - order.indexOf(b.kind); });
+    $('#setGrid').innerHTML = list.map(function (st) {
+      return '<article class="set' + (st.kind === 'age' ? ' set--age' : '') + '">' +
+        '<button class="set__pile" data-set="' + st.id + '" aria-label="' + esc(st.ko) + ' 구성 보기">' + spines(st, 7) + '</button>' +
+        '<div class="set__body">' +
+          '<p class="set__meta">' + st.ids.length + '권 · ' + ageText(st.age) + '</p>' +
+          '<h3><button data-set="' + st.id + '">' + esc(st.ko) + '</button></h3>' +
+          '<p class="set__en">' + esc(st.name) + '</p>' +
+          '<p class="set__desc">' + esc(st.desc) + '</p>' +
+          '<div class="set__foot">' +
+            '<div class="set__price"><s>' + won(st.listPrice) + '</s><b>' + won(st.price) + '</b><em>' + st.off + '%</em></div>' +
+            '<button class="add" data-add="' + st.id + '">세트 담기</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function openSet(id) {
+    var st = setById[id];
+    if (!st) return;
+    $('#modalBody').innerHTML =
+      '<div class="sd">' +
+        '<p class="pd__code">' + st.ids.length + '권 세트 · ' + ageText(st.age) + '</p>' +
+        '<h2 id="modalTitle">' + esc(st.ko) + '</h2>' +
+        '<p class="pd__ko">' + esc(st.name) + '</p>' +
+        '<p class="pd__desc">' + esc(st.desc) + '</p>' +
+        '<ol class="sd__list">' + st.books.map(function (p) {
+          return '<li style="' + vars(catById[p.cat]) + '"><button data-open="' + p.id + '"><i>' + p.code + '</i>' + esc(p.name) + '</button><span>' + won(p.spec.price) + '</span></li>';
+        }).join('') + '</ol>' +
+        '<div class="sd__sum"><span>낱권 정가 합계</span><s>' + won(st.listPrice) + '</s></div>' +
+        '<div class="pd__buy"><div class="set__price"><b>' + won(st.price) + '</b><em>' + st.off + '% 할인</em></div>' +
+          '<button class="btn" data-add="' + st.id + '" data-keep>세트 담기</button></div>' +
+      '</div>';
+    showModal();
+  }
+
   /* ---------- Age guide ---------- */
   var ROADMAP = {
     4: [
@@ -181,6 +255,11 @@
         }).join('') + '</ul>' +
       '</li>';
     }).join('');
+    var st = setById['set-age-' + age];
+    $('#ageSet').innerHTML = '<p>세 단계 9권을 한 번에</p>' +
+      '<div class="set__price"><s>' + won(st.listPrice) + '</s><b>' + won(st.price) + '</b><em>' + st.off + '%</em></div>' +
+      '<button class="btn btn--block" data-add="' + st.id + '">만 ' + age + '세 세트 담기</button>' +
+      '<button class="link-btn" data-set="' + st.id + '">구성 보기</button>';
   }
 
   /* ---------- Modal ---------- */
@@ -210,13 +289,19 @@
           '<div class="pd__buy"><span class="price">' + won(p.spec.price) + '</span>' +
             '<button class="btn" data-add="' + p.id + '" data-keep>' + (cart[p.id] ? '한 권 더 담기' : '장바구니에 담기') + '</button></div>' +
         '</div>' +
+        (setsWith(p.id).length ? '<div class="pd__related pd__sets"><p>이 책이 들어 있는 세트</p><ul>' +
+          setsWith(p.id).map(function (st) {
+            return '<li><button data-set="' + st.id + '"><i>' + st.off + '%</i>' + esc(st.ko) + ' · ' + won(st.price) + '</button></li>';
+          }).join('') + '</ul></div>' : '') +
         (related.length ? '<div class="pd__related"><p>같은 나이에 같이 많이 보는 책</p><ul>' +
           related.map(function (r) {
             var rc = catById[r.cat];
             return '<li><button data-open="' + r.id + '" style="' + vars(rc) + '"><i>' + r.code + '</i>' + esc(r.name) + '</button></li>';
           }).join('') + '</ul></div>' : '') +
       '</div>';
-
+    showModal();
+  }
+  function showModal() {
     var m = $('#modal');
     if (m.hidden) lastFocus = document.activeElement;
     m.hidden = false;
@@ -244,31 +329,37 @@
     cart[id] = (cart[id] || 0) + 1;
     save();
     updateCart();
-    toast(byId[id].name + ' — 장바구니에 담았어요');
+    toast(item(id).name + ' — 장바구니에 담았어요');
   }
   function updateCart() {
     $('#cartCount').textContent = cartCount();
-    var ids = Object.keys(cart).filter(function (k) { return byId[k]; });
+    var ids = Object.keys(cart).filter(function (k) { return item(k); });
     var total = 0;
     if (!ids.length) {
       $('#cartItems').innerHTML = '<p class="drawer__empty">아직 담은 책이 없어요.</p>';
     } else {
       $('#cartItems').innerHTML = ids.map(function (id) {
-        var p = byId[id], c = catById[p.cat];
-        total += p.spec.price * cart[id];
-        return '<div class="line" style="' + vars(c) + '">' +
-          '<span class="line__spine">' + p.code + '</span>' +
-          '<div><div class="line__name">' + esc(p.name) + '</div>' +
-            '<div class="line__price">' + won(p.spec.price) + ' · ' + ageText(p.age) + '</div>' +
-            '<div class="qty"><button data-dec="' + id + '" aria-label="한 권 빼기">−</button><span>' + cart[id] + '</span><button data-inc="' + id + '" aria-label="한 권 더">+</button></div>' +
+        var it = item(id);
+        total += it.price * cart[id];
+        return '<div class="line" style="--c:' + it.color + '">' +
+          '<span class="line__spine">' + it.code + '</span>' +
+          '<div><div class="line__name">' + esc(it.name) + '</div>' +
+            '<div class="line__price">' + won(it.price) + ' · ' + esc(it.sub) + '</div>' +
+            '<div class="qty"><button data-dec="' + id + '" aria-label="하나 빼기">−</button><span>' + cart[id] + '</span><button data-inc="' + id + '" aria-label="하나 더">+</button></div>' +
           '</div>' +
           '<button class="line__rm" data-rm="' + id + '">빼기</button>' +
         '</div>';
       }).join('');
     }
-    $('#cartTotal').textContent = won(total);
     var n = cartCount();
-    $('#cartBundle').textContent = n >= 10 ? '10권 이상은 기관 견적으로 안내해 드려요.' : n > 0 ? n + '권' : '';
+    var ship = n === 0 || total >= SHIP.freeOver ? 0 : SHIP.fee;
+    $('#cartSub').textContent = won(total);
+    $('#cartShip').textContent = n === 0 ? '—' : ship ? won(ship) : '무료';
+    $('#cartTotal').textContent = won(total + ship);
+    var left = SHIP.freeOver - total;
+    $('#cartBundle').innerHTML = n === 0 ? '' : left > 0
+      ? '<b>' + won(left) + '</b> 더 담으면 무료배송이에요.<span class="bar"><i style="width:' + Math.round(total / SHIP.freeOver * 100) + '%"></i></span>'
+      : '무료배송으로 보내 드려요.';
     $('#checkout').disabled = n === 0;
     renderGrid();
   }
@@ -295,13 +386,14 @@
 
   /* ---------- Events ---------- */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open],[data-add],[data-inc],[data-dec],[data-rm],[data-close],[data-close-cart]');
+    var t = e.target.closest('[data-open],[data-set],[data-add],[data-inc],[data-dec],[data-rm],[data-close],[data-close-cart]');
     if (!t) return;
     var d = t.dataset;
     if (d.open) openProduct(d.open);
+    else if (d.set) openSet(d.set);
     else if (d.add) {
       addToCart(d.add);
-      if (t.hasAttribute('data-keep')) t.textContent = '한 권 더 담기';
+      if (t.hasAttribute('data-keep') && byId[d.add]) t.textContent = '한 권 더 담기';
     }
     else if (d.inc) { cart[d.inc]++; save(); updateCart(); }
     else if (d.dec) { if (--cart[d.dec] <= 0) delete cart[d.dec]; save(); updateCart(); }
@@ -349,7 +441,16 @@
   /* ---------- Init ---------- */
   var bd = $('#boardDate');
   if (bd) bd.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  [4, 5, 6].forEach(function (age) {
+    var ids = [];
+    ROADMAP[age].forEach(function (s) { ids = ids.concat(s.ids); });
+    SETS.push(makeSet({ id: 'set-age-' + age, kind: 'age', discount: 0.15, ids: ids, age: [age, age],
+      name: 'Age ' + age + ' Starter Set', ko: '만 ' + age + '세 로드맵 세트',
+      desc: '나이별로 보기의 세 단계 ' + ids.length + '권을 순서대로 담았습니다.' }));
+  });
+  window.KINDERLY_SETS.forEach(function (def) { SETS.push(makeSet(def)); });
   renderSeries();
+  renderSets();
   renderRoadmap(4);
   updateCart();
 })();

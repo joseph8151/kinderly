@@ -1,5 +1,5 @@
 /* Kinderly 상품 데이터
- * - 가격(price)은 임시 값입니다. 실제 판매가로 바꿔 주세요.
+ * - 낱권 가격은 KINDERLY_SPECS, 세트는 KINDERLY_SETS에서 바꿉니다.
  * - age: [최소, 최대] 만 나이
  * - priority: 출시 우선순위 ('top' 최우선 | 'high' 높음 | 'mid' 중간 | null)
  */
@@ -179,11 +179,35 @@ window.KINDERLY_PRODUCTS = [
     skills: ['Admission Interview', 'Classroom Routines', 'Social English', 'Core Subjects'] }
 ];
 
-/* 카테고리별 기본 사양 (임시 값) */
+/* 시리즈별 기본 사양. 낱권 정가(원): 권당 10~20만원 */
 window.KINDERLY_SPECS = {
-  assessment: { pages: 120, price: 19800, extras: ['실전 모의평가 2회', '영역별 성취 리포트', 'QR 원어민 음원'] },
-  curriculum: { pages: 144, price: 18800, extras: ['단원별 성취기준 표', '학부모 가이드', '스티커 보상판'] },
-  english:    { pages: 96,  price: 15800, extras: ['QR 원어민 음원', '플래시카드', '학부모 가이드'] },
-  cognitive:  { pages: 88,  price: 14800, extras: ['컷아웃 조작 활동', '정답·해설', '난이도 3단계'] },
-  readiness:  { pages: 160, price: 22800, extras: ['주간 학습 플랜', '체크리스트', '수료증'] }
+  assessment: { pages: 120, price: 180000, extras: ['실전 모의평가 2회', '영역별 성취 리포트', 'QR 원어민 음원'] },
+  curriculum: { pages: 144, price: 160000, extras: ['단원별 성취기준 표', '학부모 가이드', '스티커 보상판'] },
+  english:    { pages: 96,  price: 140000, extras: ['QR 원어민 음원', '플래시카드', '학부모 가이드'] },
+  cognitive:  { pages: 88,  price: 120000, extras: ['컷아웃 조작 활동', '정답·해설', '난이도 3단계'] },
+  readiness:  { pages: 160, price: 150000, extras: ['주간 학습 플랜', '체크리스트', '수료증'] }
 };
+
+/* 세트 상품 (낱권 묶음 할인)
+ * 세트가 = 구성 낱권 정가 합계 × (1 - discount), 10,000원 단위 버림.
+ * 나이별 세트 3종(만 4·5·6세, 각 9권)은 app.js의 나이별 로드맵에서 자동으로 만듭니다.
+ */
+window.KINDERLY_SETS = [
+  { id: 'set-kinder-test', name: 'Kindergarten Test Prep Set', ko: '킨더 평가 대비 세트', discount: 0.15,
+    desc: '킨더에서 가장 많이 보는 Star와 MAP 평가를 한 번에 준비합니다.',
+    ids: ['star-early-literacy', 'star-reading-foundations', 'star-cbm-k', 'map-k-reading', 'map-k-math', 'map-reading-fluency'] },
+  { id: 'set-early-screening', name: 'Early Learner Screening Set', ko: '유아 초기 평가 세트', discount: 0.15,
+    desc: '킨더 입학 전후에 보는 초기 문해·수리 평가를 미리 경험합니다.',
+    ids: ['star-preschool-literacy', 'map-early-literacy', 'map-early-numeracy', 'cambridge-check-together', 'star-early-literacy'] },
+  { id: 'set-series-c', name: 'Curriculum Complete', ko: 'C 시리즈 전권', discount: 0.2, series: 'curriculum',
+    desc: '미국·영국·Cambridge·IB·싱가포르 교육과정 10권 전체.' },
+  { id: 'set-series-e', name: 'English Complete', ko: 'E 시리즈 전권', discount: 0.2, series: 'english',
+    desc: '음소 인식부터 글쓰기까지 심화 영어 10권 전체.' },
+  { id: 'set-series-t', name: 'Thinking Complete', ko: 'T 시리즈 전권', discount: 0.2, series: 'cognitive',
+    desc: '언어·비언어·공간·수리 추론 사고력 10권 전체.' },
+  { id: 'set-series-r', name: 'Readiness Complete', ko: 'R 시리즈 전권', discount: 0.15, series: 'readiness',
+    desc: '입학·진급·여름·겨울방학 준비 5권 전체.' }
+];
+
+/* 배송비: 이 금액 이상이면 무료 */
+window.KINDERLY_SHIPPING = { fee: 3500, freeOver: 100000 };
