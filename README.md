@@ -33,7 +33,7 @@
 ## 링크 미리보기 (카카오톡 등)
 
 - `index.html`의 `og:*` 태그와 `assets/img/og-image.jpg` (1200×630)
-- 이미지를 바꾸려면 `assets/img/og-image.source.html`을 고쳐 1200×630으로 캡처하세요.
+- 이미지를 바꾸려면 `assets/img/og-image.source.html`(사이트 CSS를 그대로 씀)을 고쳐 1200×630으로 캡처하세요.
 - 카카오톡은 미리보기를 캐시합니다. 바꾼 뒤에는 Kakao Developers의 [공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에서 URL 캐시를 초기화하세요.
 
 ## 수정이 필요한 부분

@@ -4,15 +4,15 @@
  * - priority: 출시 우선순위 ('top' 최우선 | 'high' 높음 | 'mid' 중간 | null)
  */
 window.KINDERLY_CATEGORIES = [
-  { id: 'assessment', letter: 'A', en: 'Assessment', ko: '평가 연계', count: 15, color: '#2F4A6D', soft: '#E3E7EC',
+  { id: 'assessment', letter: 'A', en: 'Assessment', ko: '평가 연계', count: 15, color: '#1F2F4A', soft: '#E4E6EA',
     blurb: '학교에서 실제로 보는 Star, MAP, WIDA, Cambridge 평가와 같은 형식으로 연습합니다.' },
-  { id: 'curriculum', letter: 'C', en: 'Curriculum', ko: '교육과정', count: 10, color: '#4E6B52', soft: '#E4E9E1',
+  { id: 'curriculum', letter: 'C', en: 'Curriculum', ko: '교육과정', count: 10, color: '#233D2F', soft: '#E3E8E2',
     blurb: '미국 Common Core, 영국 EYFS, Cambridge, IB PYP, 싱가포르 수학을 학년별로 정리했습니다.' },
-  { id: 'english', letter: 'E', en: 'English', ko: '심화 영어', count: 10, color: '#B5563E', soft: '#F1E2DA',
+  { id: 'english', letter: 'E', en: 'English', ko: '심화 영어', count: 10, color: '#6B2A26', soft: '#EFE3DF',
     blurb: '음소 인식에서 시작해 추론 독해와 짧은 글쓰기까지 갑니다.' },
-  { id: 'cognitive', letter: 'T', en: 'Thinking', ko: '사고력', count: 10, color: '#6B4E71', soft: '#EAE2E8',
+  { id: 'cognitive', letter: 'T', en: 'Thinking', ko: '사고력', count: 10, color: '#46324F', soft: '#E9E3E9',
     blurb: '입학 평가에 나오는 언어·비언어·공간·수리 추론 문제를 다룹니다.' },
-  { id: 'readiness', letter: 'R', en: 'Readiness', ko: '입학·방학', count: 5, color: '#B88A3E', soft: '#F1E8D6',
+  { id: 'readiness', letter: 'R', en: 'Readiness', ko: '입학·방학', count: 5, color: '#7A5A26', soft: '#EEE7D9',
     blurb: '킨더 입학, Grade 1 진급, 여름·겨울방학처럼 바뀌는 시기에 맞춘 책입니다.' }
 ];
 

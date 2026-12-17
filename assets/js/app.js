@@ -42,7 +42,7 @@
   // 장바구니 키는 낱권 id 또는 세트 id
   function item(key) {
     var st = setById[key];
-    if (st) return { name: st.name, sub: st.ko + ' · ' + st.ids.length + '권', price: st.price, code: 'SET', color: '#1E2B2A' };
+    if (st) return { name: st.name, sub: st.ko + ' · ' + st.ids.length + '권', price: st.price, code: 'SET', color: '#1B2420' };
     var p = byId[key];
     if (!p) return null;
     return { name: p.name, sub: ageText(p.age), price: p.spec.price, code: p.code, color: catById[p.cat].color };
@@ -439,8 +439,6 @@
   });
 
   /* ---------- Init ---------- */
-  var bd = $('#boardDate');
-  if (bd) bd.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   [4, 5, 6].forEach(function (age) {
     var ids = [];
     ROADMAP[age].forEach(function (s) { ids = ids.concat(s.ids); });
