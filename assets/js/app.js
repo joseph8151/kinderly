@@ -347,6 +347,8 @@
   });
 
   /* ---------- Init ---------- */
+  var today = document.getElementById('today');
+  if (today) today.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long' });
   renderCats();
   renderRoadmap(4);
   updateCart();

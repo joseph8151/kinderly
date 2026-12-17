@@ -4,15 +4,15 @@
  * - priority: 출시 우선순위 ('top' 최우선 | 'high' 높음 | 'mid' 중간 | null)
  */
 window.KINDERLY_CATEGORIES = [
-  { id: 'assessment', en: 'Assessment-linked Learning', ko: '평가 연계 교재', count: 15, color: '#3B6FE0', soft: '#E6EEFF', icon: '📊',
+  { id: 'assessment', en: 'Assessment-linked Learning', ko: '평가 연계 교재', count: 15, color: '#1F64D6', soft: '#E3EEFF', icon: '📊',
     blurb: 'Star · MAP · WIDA · Cambridge 등 국제학교에서 실제로 쓰는 평가 체계에 맞춰 문항 유형과 난이도를 설계했습니다.' },
-  { id: 'curriculum', en: 'International Curriculum', ko: '국제학교 교과 교재', count: 10, color: '#1F9D74', soft: '#DFF5EC', icon: '🌍',
+  { id: 'curriculum', en: 'International Curriculum', ko: '국제학교 교과 교재', count: 10, color: '#22A04B', soft: '#E1F6E6', icon: '🌍',
     blurb: '미국 Common Core, 영국 EYFS, Cambridge Early Years, IB PYP, 싱가포르 수학까지 교육과정별로 준비합니다.' },
-  { id: 'english', en: 'Advanced English', ko: '심화 영어 교재', count: 10, color: '#E8573A', soft: '#FFE9E3', icon: '🔤',
+  { id: 'english', en: 'Advanced English', ko: '심화 영어 교재', count: 10, color: '#E23A3A', soft: '#FFE5E2', icon: '🔤',
     blurb: '음소 인식부터 추론 독해, 창의적 글쓰기까지 영어유치원 상위반 수준의 영어 역량을 키웁니다.' },
-  { id: 'cognitive', en: 'Cognitive Development', ko: '사고력·인지 발달', count: 10, color: '#7C4DDB', soft: '#EFE7FF', icon: '🧩',
+  { id: 'cognitive', en: 'Cognitive Development', ko: '사고력·인지 발달', count: 10, color: '#8A4FD8', soft: '#F0E8FF', icon: '🧩',
     blurb: '언어·비언어·공간·수리 추론 등 입학 평가에 나오는 사고력 영역을 놀이처럼 훈련합니다.' },
-  { id: 'readiness', en: 'School Readiness', ko: '입학·진급·방학 준비', count: 5, color: '#D98A00', soft: '#FFF2D6', icon: '🎒',
+  { id: 'readiness', en: 'School Readiness', ko: '입학·진급·방학 준비', count: 5, color: '#F08A12', soft: '#FFF1D6', icon: '🎒',
     blurb: '킨더 입학, 초등 진급, 방학 집중 학습까지 전환기에 꼭 필요한 내용만 담았습니다.' }
 ];
 
