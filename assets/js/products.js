@@ -181,11 +181,11 @@ window.KINDERLY_PRODUCTS = [
 
 /* 시리즈별 기본 사양. 낱권 정가(원): 권당 10~20만원 */
 window.KINDERLY_SPECS = {
-  assessment: { pages: 120, price: 180000, extras: ['실전 모의평가 2회', '영역별 성취 리포트', 'QR 원어민 음원'] },
-  curriculum: { pages: 144, price: 160000, extras: ['단원별 성취기준 표', '학부모 가이드', '스티커 보상판'] },
-  english:    { pages: 96,  price: 140000, extras: ['QR 원어민 음원', '플래시카드', '학부모 가이드'] },
-  cognitive:  { pages: 88,  price: 120000, extras: ['컷아웃 조작 활동', '정답·해설', '난이도 3단계'] },
-  readiness:  { pages: 160, price: 150000, extras: ['주간 학습 플랜', '체크리스트', '수료증'] }
+  assessment: { pages: 100, price: 180000, extras: ['실전 모의평가 2회', '영역별 성취 리포트', 'QR 원어민 음원'] },
+  curriculum: { pages: 100, price: 160000, extras: ['단원별 성취기준 표', '학부모 가이드', '스티커 보상판'] },
+  english:    { pages: 100, price: 140000, extras: ['QR 원어민 음원', '플래시카드', '학부모 가이드'] },
+  cognitive:  { pages: 100, price: 120000, extras: ['컷아웃 조작 활동', '정답·해설', '난이도 3단계'] },
+  readiness:  { pages: 100, price: 150000, extras: ['주간 학습 플랜', '체크리스트', '수료증'] }
 };
 
 /* 세트 상품 (낱권 묶음 할인)
