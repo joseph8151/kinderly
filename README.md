@@ -40,3 +40,18 @@
 
 - **주문 문의·알림 신청**: 현재는 안내 메시지만 띄웁니다. 결제/폼/이메일 서비스와 연동해야 합니다.
 - **상표 고지**: 푸터에 평가·교육과정 명칭의 상표 고지와 비제휴 문구가 있습니다. 출시 전 법률 검토를 권합니다.
+
+## 샘플북 PDF (`samples/`)
+
+50권 모두 10쪽짜리 샘플 PDF가 있습니다. 상품 창의 「샘플 10쪽 미리 보기」가 `samples/<코드>-<id>.pdf`를 엽니다.
+
+- 구성: 표지 → 책 소개·차례 → 활동 7쪽 → 정답·수료증
+- 다시 만들기: `node tools/samples/build.js` (전체) 또는 `node tools/samples/build.js cat4-level-x` (한 권)
+  - 미리 보기 PNG가 필요하면 `--png`를 붙입니다.
+  - 미리 설치된 Playwright(Chromium)를 사용하고, Google Fonts를 불러오려면 인터넷 연결이 필요합니다.
+- 파일
+  - `tools/samples/books.js`: 책마다 활동 7개와 문항 내용
+  - `tools/samples/activities.js`: 활동 유형별 레이아웃
+  - `tools/samples/icons.js`: 그림 아이콘
+  - `tools/samples/book.css`: 지면 디자인
+- 상품 순서를 바꾸면 코드(A-01 등)가 달라지므로 PDF도 다시 만들어야 합니다.

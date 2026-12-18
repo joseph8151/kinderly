@@ -288,6 +288,7 @@
           '</dl>' +
           '<div class="pd__buy"><span class="price">' + won(p.spec.price) + '</span>' +
             '<button class="btn" data-add="' + p.id + '" data-keep>' + (cart[p.id] ? '한 권 더 담기' : '장바구니에 담기') + '</button></div>' +
+          '<a class="pd__sample" href="samples/' + p.code + '-' + p.id + '.pdf" target="_blank" rel="noopener">샘플 10쪽 미리 보기 <span>PDF</span></a>' +
         '</div>' +
         (setsWith(p.id).length ? '<div class="pd__related pd__sets"><p>이 책이 들어 있는 세트</p><ul>' +
           setsWith(p.id).map(function (st) {
