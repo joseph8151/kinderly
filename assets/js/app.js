@@ -68,10 +68,22 @@
   function ageShort(a) { return a[0] === a[1] ? String(a[0]) : a[0] + '–' + a[1]; }
   function vars(c) { return '--c:' + c.color + ';--soft:' + c.soft; }
 
+  /* 시리즈 문장(紋章): 금박 선화 */
+  var EMBLEM = {
+    A: '<path d="M12 31c-5-4-6-11-3-17M28 31c5-4 6-11 3-17"/><path d="M9.5 26.5c-2 .2-3.6-.6-4.4-2 1.8-.6 3.5-.2 4.4 2zM8.6 21.5c-1.9-.4-3.2-1.6-3.6-3.2 1.9-.1 3.4.8 3.6 3.2zM9 16.5c-1.6-.9-2.5-2.4-2.4-4 1.8.4 2.9 1.7 2.4 4zM30.5 26.5c2 .2 3.6-.6 4.4-2-1.8-.6-3.5-.2-4.4 2zM31.4 21.5c1.9-.4 3.2-1.6 3.6-3.2-1.9-.1-3.4.8-3.6 3.2zM31 16.5c1.6-.9 2.5-2.4 2.4-4-1.8.4-2.9 1.7-2.4 4z"/><path d="M14.5 20.5l3.8 3.8 7.4-8"/>',
+    C: '<path d="M20 12.5c-3.5-2.2-8-2.8-13-2v17c5-.8 9.5-.2 13 2 3.5-2.2 8-2.8 13-2v-17c-5-.8-9.5-.2-13 2zM20 12.5v17"/><path d="M10 15c2.6-.2 5 .2 7 1.2M10 19c2.6-.2 5 .2 7 1.2M23 16.2c2-1 4.4-1.4 7-1.2M23 20.2c2-1 4.4-1.4 7-1.2"/>',
+    E: '<path d="M29 7c-8 2-14 9-16 19l-1.5 6.5 4-5c7-2 12-8 13.5-20.5z"/><path d="M13.5 26c3-6 7-11 12-15M10 33h20"/>',
+    T: '<circle cx="20" cy="20" r="12"/><path d="M20 6v28M6 20h28"/><path d="M20 11l3 9-3 9-3-9z"/><circle cx="20" cy="20" r="1.4"/>',
+    R: '<path d="M7 27h26M10 31h20"/><path d="M12 27a8 8 0 0 1 16 0"/><path d="M20 10v4M11.5 13.5l2.6 2.6M28.5 13.5l-2.6 2.6M6.5 21h3.5M30 21h3.5"/>'
+  };
+  var CORNER = '<svg viewBox="0 0 20 20"><path d="M1 19V6c0-2.8 2.2-5 5-5h13"/><path d="M4.5 19V8.5c0-2.2 1.8-4 4-4H19"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>';
   function cover(p) {
     var c = catById[p.cat];
     return '<div class="cover cover--' + c.letter + '" style="' + vars(c) + '">' +
+      '<span class="cover__spine"></span>' +
+      '<span class="cover__frame"><i>' + CORNER + '</i><i>' + CORNER + '</i><i>' + CORNER + '</i><i>' + CORNER + '</i></span>' +
       '<span class="cover__top"><b>Kinderly</b><i>' + p.code + '</i></span>' +
+      '<span class="cover__emblem"><svg viewBox="0 0 40 40">' + EMBLEM[c.letter] + '</svg></span>' +
       '<span class="cover__title">' + esc(p.name) + '</span>' +
       '<span class="cover__foot">Ages ' + ageShort(p.age) + '</span>' +
       '</div>';
@@ -184,7 +196,7 @@
   /* ---------- Sets ---------- */
   function spines(st, max) {
     return st.books.slice(0, max).map(function (p, i) {
-      return '<i style="background:' + catById[p.cat].color + ';width:' + (78 + ((i * 37) % 22)) + '%"></i>';
+      return '<i style="--b:' + catById[p.cat].color + ';width:' + (74 + ((i * 37) % 22)) + '%;margin-left:' + ((i * 53) % 9 - 4) + '%"><em>' + p.code + '</em></i>';
     }).join('');
   }
   function renderSets() {
