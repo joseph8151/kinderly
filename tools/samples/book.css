@@ -350,3 +350,59 @@ svg { display: inline-block; vertical-align: middle; }
 .m-to { right: 2mm; bottom: 0; }
 
 .sw td { height: auto; padding: 1.5mm 3mm; }
+
+/* ---------- 표지 그림: 가운데 상징 + 둘레 아이콘 ---------- */
+.cv-art { position: relative; width: 92mm; height: 92mm; margin: 6mm 0 10mm; color: var(--gold); }
+.cv-orbit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv-core { position: absolute; left: 50%; top: 50%; width: 44mm; height: 44mm; transform: translate(-50%, -50%); border-radius: 50%; background: #FBF6EA; border: .7mm solid var(--gold); box-shadow: 0 0 0 2.2mm rgba(176,141,74,.22), 0 2mm 6mm rgba(0,0,0,.25); display: grid; place-items: center; }
+.cv-core svg { width: 30mm; height: 30mm; }
+.cv-sat { position: absolute; width: 13mm; height: 13mm; transform: translate(-50%, -50%); border-radius: 50%; background: #F6EEDC; border: .35mm solid var(--gold); display: grid; place-items: center; }
+.cv-sat svg { width: 8.6mm; height: 8.6mm; }
+
+/* ---------- 활동 쪽: 단원 · 정식본 쪽 번호 ---------- */
+.act-tt { flex: 1; }
+.act-bp { flex: none; text-align: center; border: .3mm solid var(--c); border-radius: 1.5mm; padding: 1.2mm 3mm 1mm; font-family: var(--serif); color: var(--c); line-height: 1; }
+.act-bp small { display: block; font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase; color: #8a8576; }
+.act-bp b { display: block; font-size: 17pt; font-weight: 600; margin: .6mm 0 .2mm; }
+.act-bp i { font-size: 7pt; color: #8a8576; }
+.act-prog { position: relative; height: 1.2mm; background: var(--soft); border-radius: 1mm; margin: 0 0 3mm; overflow: hidden; }
+.act-prog span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); opacity: .75; }
+.act-prog em { position: absolute; top: 0; bottom: 0; width: .5mm; background: #fff; }
+
+/* ---------- 소개 쪽: 정식본 구성표 ---------- */
+.in-cols h3 small { font-family: 'Noto Sans KR', sans-serif; font-size: 8pt; color: #999; font-weight: 400; margin-left: 2mm; letter-spacing: 0; text-transform: none; }
+.map td { padding: 1.8mm 0; }
+.map b { font-size: 11.5pt; }
+.map .pg { display: inline-block; margin: 1mm 1.2mm 0 0; padding: .3mm 1.8mm; border-radius: 1mm; background: var(--soft); color: var(--c); font-size: 7.6pt; letter-spacing: 0; }
+.map tr.fm b { color: #6f6a5e; }
+.map .tp { width: 13mm; font-size: 10.5pt; }
+
+/* ---------- 화면에서 보기 (홈페이지 샘플 뷰어) ---------- */
+.vbar { display: none; }
+@media screen {
+  html, body { background: #2A2723; }
+  body { padding: 64px 0 32px; }
+  .pages .page { zoom: var(--z, 1); margin: 0 auto 22px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .vbar { display: flex; align-items: center; gap: 14px; position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 50px; padding: 0 18px; background: rgba(28,26,23,.94); color: #EDE5D3; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; backdrop-filter: blur(6px); border-bottom: 1px solid rgba(217,192,138,.25); }
+  .vbar a { color: inherit; text-decoration: none; }
+  .vb-home { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: .14em; color: #D9C08A !important; }
+  .vb-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .9; }
+  .vb-t b { font-weight: 500; color: #D9C08A; margin-right: 6px; }
+  .vb-n { font-variant-numeric: tabular-nums; opacity: .75; }
+  .vb-pdf { border: 1px solid rgba(217,192,138,.6); padding: 5px 12px; font-size: 12px; letter-spacing: .14em; }
+  .embed body { padding: 16px 0 8px; }
+  .embed .vbar { display: none; }
+  @media (max-width: 600px) { body { padding-top: 58px; } .vbar { gap: 10px; padding: 0 12px; } .vb-t { font-size: 13px; } .pages .page { margin-bottom: 12px; } }
+}
+
+/* 정답 쪽: 학습 기록 */
+.track { margin-top: 5mm; border: .3mm solid var(--line); border-radius: 2mm; padding: 3.5mm 5mm 4mm; background: #fff; }
+.track h4 { font-family: var(--serif); font-size: 13pt; font-weight: 600; color: var(--c); margin-bottom: 2.5mm; }
+.track h4 small { font-family: 'Noto Sans KR', sans-serif; font-size: 8pt; color: #999; font-weight: 400; margin-left: 2mm; }
+.track ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+.track li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1mm; padding: 2mm 1mm; background: var(--soft); border-radius: 1.5mm; }
+.track .t-no { width: 6mm; height: 6mm; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--serif); font-size: 9pt; display: grid; place-items: center; }
+.track b { font-family: var(--serif); font-size: 9pt; font-weight: 600; line-height: 1.15; min-height: 7mm; display: flex; align-items: center; }
+.track small { font-size: 7pt; color: #8a8576; }
+
+.map td { padding: 1.5mm 0; }

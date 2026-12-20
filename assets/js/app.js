@@ -161,6 +161,7 @@
         '<h3 class="card__title"><button data-open="' + p.id + '">' + esc(p.name) + '</button></h3>' +
         '<p class="card__ko">' + esc(p.ko) + '</p>' +
         '<p class="card__age">' + ageText(p.age) + (p.note ? ' <em>· 만 6세부터</em>' : '') + '</p>' +
+        '<button class="card__sample" data-sample="' + p.id + '">샘플 10쪽 보기</button>' +
         '<div class="card__foot">' +
           '<span class="price">' + won(p.spec.price) + '</span>' +
           '<button class="add' + (inCart ? ' is-in' : '') + '" data-add="' + p.id + '">' + (inCart ? '담김 ' + cart[p.id] : '담기') + '</button>' +
@@ -288,7 +289,8 @@
           '</dl>' +
           '<div class="pd__buy"><span class="price">' + won(p.spec.price) + '</span>' +
             '<button class="btn" data-add="' + p.id + '" data-keep>' + (cart[p.id] ? '한 권 더 담기' : '장바구니에 담기') + '</button></div>' +
-          '<a class="pd__sample" href="samples/' + p.code + '-' + p.id + '.pdf" target="_blank" rel="noopener">샘플 10쪽 미리 보기 <span>PDF</span></a>' +
+          '<div class="pd__samples"><button class="pd__sample" data-sample="' + p.id + '">샘플 10쪽 미리 보기 <span>→</span></button>' +
+          '<a class="pd__pdf" href="' + sampleUrl(p, 'pdf') + '" download>PDF</a></div>' +
         '</div>' +
         (setsWith(p.id).length ? '<div class="pd__related pd__sets"><p>이 책이 들어 있는 세트</p><ul>' +
           setsWith(p.id).map(function (st) {
@@ -315,6 +317,55 @@
     if ($('#drawer').hidden) document.body.classList.remove('lock');
     if (lastFocus) lastFocus.focus();
   }
+
+  /* ---------- Samples ---------- */
+  function sampleUrl(p, ext) { return 'samples/' + p.code + '-' + p.id + '.' + ext; }
+
+  function renderSamples(catId) {
+    catId = catId || CATS[0].id;
+    var c = catById[catId];
+    $('#smpTabs').innerHTML = CATS.map(function (x) {
+      var on = x.id === catId;
+      return '<button role="tab" aria-selected="' + on + '" class="smp__tab' + (on ? ' is-active' : '') + '" data-smp-tab="' + x.id + '" style="' + vars(x) + '">' +
+        '<i>' + x.letter + '</i><span>' + x.ko + '<small>' + x.en + '</small></span><b>' + x.count + '</b></button>';
+    }).join('');
+    $('#smpIntro').innerHTML = '<p class="smp__series" style="' + vars(c) + '"><i>' + c.letter + '</i>' + c.en + ' Series</p><p>' + c.blurb + '</p>';
+    $('#smpList').innerHTML = PRODUCTS.filter(function (p) { return p.cat === catId; }).map(function (p) {
+      return '<li style="' + vars(c) + '"><button data-sample="' + p.id + '">' +
+        '<span class="smp__code">' + p.code + '</span>' +
+        '<span class="smp__name">' + esc(p.name) + '<small>' + esc(p.ko) + ' · ' + ageText(p.age) + '</small></span>' +
+        '<span class="smp__go">10쪽 보기</span></button></li>';
+    }).join('');
+  }
+
+  var sampleId = null, viewerFocus = null;
+  function openSample(id) {
+    var p = byId[id];
+    if (!p) return;
+    sampleId = id;
+    var v = $('#viewer');
+    if (v.hidden) viewerFocus = document.activeElement;
+    $('#viewerCode').textContent = p.code;
+    $('#viewerTitle').textContent = p.name;
+    $('#viewerN').textContent = '1 / 10';
+    $('#viewerPdf').href = sampleUrl(p, 'pdf');
+    $('#viewerBuy').textContent = '담기 · ' + won(p.spec.price);
+    $('#viewerFrame').src = sampleUrl(p, 'html') + '?embed=1';
+    v.hidden = false;
+    document.body.classList.add('lock');
+    $('#viewer .x').focus();
+  }
+  function closeSample() {
+    $('#viewer').hidden = true;
+    $('#viewerFrame').src = 'about:blank';
+    sampleId = null;
+    if ($('#modal').hidden && $('#drawer').hidden) document.body.classList.remove('lock');
+    if (viewerFocus) viewerFocus.focus();
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.kinderlyPage && sampleId) $('#viewerN').textContent = e.data.kinderlyPage + ' / 10';
+  });
+  $('#viewerBuy').addEventListener('click', function () { if (sampleId) addToCart(sampleId); });
 
   /* ---------- Cart ---------- */
   function load() {
@@ -387,10 +438,13 @@
 
   /* ---------- Events ---------- */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open],[data-set],[data-add],[data-inc],[data-dec],[data-rm],[data-close],[data-close-cart]');
+    var t = e.target.closest('[data-sample],[data-open],[data-set],[data-add],[data-inc],[data-dec],[data-rm],[data-close],[data-close-cart],[data-close-viewer],[data-smp-tab]');
     if (!t) return;
     var d = t.dataset;
-    if (d.open) openProduct(d.open);
+    if (d.sample) openSample(d.sample);
+    else if (t.hasAttribute('data-close-viewer')) closeSample();
+    else if (d.smpTab) renderSamples(d.smpTab);
+    else if (d.open) openProduct(d.open);
     else if (d.set) openSet(d.set);
     else if (d.add) {
       addToCart(d.add);
@@ -405,7 +459,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (!$('#modal').hidden) closeModal();
+    if (!$('#viewer').hidden) closeSample();
+    else if (!$('#modal').hidden) closeModal();
     else if (!$('#drawer').hidden) closeCart();
   });
 
@@ -449,6 +504,7 @@
   });
   window.KINDERLY_SETS.forEach(function (def) { SETS.push(makeSet(def)); });
   renderSeries();
+  renderSamples();
   renderSets();
   renderRoadmap(4);
   updateCart();

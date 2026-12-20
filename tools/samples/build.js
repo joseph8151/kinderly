@@ -1,6 +1,7 @@
 /* Kinderly 샘플북 PDF 생성기
    사용법: node tools/samples/build.js [book-id ...]
-   결과: samples/<code>-<book-id>.pdf (10쪽: 표지, 소개, 활동 7쪽, 정답) */
+   결과: samples/<code>-<book-id>.pdf (10쪽: 표지, 소개, 활동 7쪽, 정답)
+         samples/<code>-<book-id>.html (홈페이지 안에서 보는 화면용 샘플) */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -31,22 +32,64 @@ const SERIES_TIPS = {
   readiness: ['정해진 시간에 매일 조금씩 하는 습관을 만드는 책입니다.', '끝낸 쪽에는 별을 색칠해 성취감을 느끼게 해 주세요.', '주말에는 한 주 동안 푼 쪽을 함께 넘겨 보며 칭찬해 주세요.']
 };
 
-function pageFrame(p, cat, n, a) {
+const RING = {
+  assessment: ['pencil', 'book', 'star', 'ruler', 'apple', 'bell', 'crayon', 'watch'],
+  curriculum: ['book', 'ruler', 'leaf', 'sun', 'apple', 'flower', 'house', 'sprout'],
+  english: ['book', 'cat', 'hat', 'fish', 'kite', 'bee', 'apple', 'pen'],
+  cognitive: ['box', 'key', 'magnet', 'rocket', 'crown', 'star', 'ball', 'ruler'],
+  readiness: ['bag', 'sun', 'bus', 'crayon', 'house', 'snowman', 'apple', 'kite']
+};
+
+/* 정식본 100쪽 안에서 샘플 활동이 놓이는 자리: 활동의 영역(skill)을 단원으로 묶는다 */
+function plan(acts) {
+  const units = [];
+  acts.forEach((a, i) => {
+    let u = units.find(x => x.title === a.skill);
+    if (!u) units.push(u = { title: a.skill, acts: [] });
+    u.acts.push(i);
+  });
+  const first = 5, last = 92, span = (last - first + 1) / units.length;
+  const pageOf = [];
+  units.forEach((u, k) => {
+    u.no = k + 1;
+    u.from = Math.round(first + k * span);
+    u.to = Math.round(first + (k + 1) * span) - 1;
+    const room = u.to - u.from - 1;
+    u.acts.forEach((ai, j) => { pageOf[ai] = u.from + 1 + Math.round(room * (j + 1) / (u.acts.length + 1)); });
+    u.pages = u.acts.map(ai => pageOf[ai]);
+  });
+  const unitOf = [];
+  units.forEach(u => u.acts.forEach(ai => { unitOf[ai] = u; }));
+  return { units, pageOf, unitOf };
+}
+
+function pageFrame(p, cat, n, a, pl) {
+  const u = pl.unitOf[n - 1], bp = pl.pageOf[n - 1];
   return `<section class="page sheet" style="--c:${cat.color};--soft:${cat.soft}">
     <header class="ph"><span class="ph-code">${p.code}</span><span class="ph-title">${esc(p.name)}</span><span class="ph-name">Name <i></i></span></header>
-    <div class="act-head"><span class="act-no">${n}</span><div><p class="act-skill">Activity ${n} · ${esc(a.skill)}</p><h2>${esc(a.title)}</h2></div></div>
+    <div class="act-head"><span class="act-no">${n}</span><div class="act-tt"><p class="act-skill">Unit ${u.no} · ${esc(a.skill)}</p><h2>${esc(a.title)}</h2></div><div class="act-bp"><small>Book page</small><b>${bp}</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:${bp}%"></span>${pl.units.map(x => `<em style="left:${x.from}%"></em>`).join('')}</div>
     <p class="act-en">${a.en}</p>
     <p class="act-kr"><b>부모님께</b>${esc(a.kr)}</p>
     <div class="act-body">${a.body}</div>
-    <footer class="pf"><span>Kinderly · Sample Edition</span><span class="pn">${n + 2}</span><span class="selfcheck">How did I do? ${icon('star', 16)}${icon('star', 16)}${icon('star', 16)}</span></footer>
+    <footer class="pf"><span>Kinderly · Sample ${n + 2} / 10</span><span class="pn">${bp}</span><span class="selfcheck">How did I do? ${icon('star', 16)}${icon('star', 16)}${icon('star', 16)}</span></footer>
   </section>`;
+}
+
+function coverArt(p, book) {
+  const ring = RING[p.cat].filter(x => x !== book.emblem).slice(0, 8);
+  const R = 37;
+  return `<div class="cv-art"><svg class="cv-orbit" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="currentColor" stroke-width=".25" stroke-dasharray=".8 1.6"/><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width=".18"/></svg>
+    <div class="cv-core">${icon(book.emblem || 'book', 120)}</div>
+    ${ring.map((k, i) => { const a = -Math.PI / 2 + i * Math.PI / 4; return `<div class="cv-sat" style="left:${50 + Math.cos(a) * R}%;top:${50 + Math.sin(a) * R}%">${icon(k, 40)}</div>`; }).join('')}
+  </div>`;
 }
 
 function cover(p, cat, book) {
   return `<section class="page cover" style="--c:${cat.color}">
     <div class="cv-frame"></div>
     <div class="cv-top"><span>Kinderly</span><i>${cat.en} Series · ${p.code}</i></div>
-    <div class="cv-emblem">${icon(book.emblem || 'book', 86)}</div>
+    ${coverArt(p, book)}
     <h1 class="cv-title">${esc(p.name)}</h1>
     <p class="cv-ko">${esc(p.ko)}</p>
     <div class="cv-rule"></div>
@@ -56,7 +99,7 @@ function cover(p, cat, book) {
   </section>`;
 }
 
-function intro(p, cat, book, acts) {
+function intro(p, cat, book, acts, pl) {
   const spec = SPECS[p.cat];
   return `<section class="page intro" style="--c:${cat.color};--soft:${cat.soft}">
     <header class="ph"><span class="ph-code">${p.code}</span><span class="ph-title">${esc(p.name)}</span><span></span></header>
@@ -75,11 +118,15 @@ function intro(p, cat, book, acts) {
         <ul class="in-skills">${p.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         <h3>이렇게 사용하세요</h3>
         <ol class="in-tips">${SERIES_TIPS[p.cat].map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+        <div class="in-full"><h3>정식본 구성</h3><p>${spec.pages}쪽 · 영어 지시문 · ${spec.extras.join(' · ')}</p><p class="in-small">이 샘플은 정식본에서 고른 7개 활동입니다.</p></div>
       </div>
       <div>
-        <h3>샘플 차례</h3>
-        <table class="toc">${acts.map((a, i) => `<tr><td class="tn">${i + 1}</td><td><b>${esc(a.title)}</b><small>${esc(a.skill)}</small></td><td class="tp">${i + 3}</td></tr>`).join('')}<tr><td class="tn">✓</td><td><b>Answer Key</b><small>정답과 듣기 대본</small></td><td class="tp">10</td></tr></table>
-        <div class="in-full"><h3>정식본 구성</h3><p>${spec.pages}쪽 · 영어 지시문 · ${spec.extras.join(' · ')}</p><p class="in-small">이 샘플은 정식본에서 고른 7개 활동입니다.</p></div>
+        <h3>정식본 100쪽 구성 <small>샘플에 담긴 쪽 표시</small></h3>
+        <table class="toc map">
+          <tr class="fm"><td class="tn">·</td><td><b>Welcome &amp; How to Use</b><small>책 소개 · 공부 계획표</small></td><td class="tp">1–4</td></tr>
+          ${pl.units.map(u => `<tr><td class="tn">${u.no}</td><td><b>${esc(u.title)}</b><small>${u.acts.map(i => `<span class="pg">p.${pl.pageOf[i]} ${esc(acts[i].title)}</span>`).join('')}</small></td><td class="tp">${u.from}–${u.to}</td></tr>`).join('')}
+          <tr class="fm"><td class="tn">✓</td><td><b>Review Test · Answer Key</b><small>단원 종합 평가 93–96 · 정답과 수료증 97–100</small></td><td class="tp">93–100</td></tr>
+        </table>
       </div>
     </div>
     ${p.cat === 'assessment' ? `<p class="legal">${ASSESS_NOTE}</p>` : ''}
@@ -87,11 +134,12 @@ function intro(p, cat, book, acts) {
   </section>`;
 }
 
-function answerKey(p, cat, acts) {
+function answerKey(p, cat, acts, pl) {
   return `<section class="page key" style="--c:${cat.color};--soft:${cat.soft}">
     <header class="ph"><span class="ph-code">${p.code}</span><span class="ph-title">${esc(p.name)}</span><span></span></header>
     <h1 class="key-h">Answer Key <small>정답과 풀이</small></h1>
-    <div class="key-list">${acts.map((a, i) => `<div class="key-item"><h4><span>${i + 1}</span>${esc(a.title)} <small>p.${i + 3}</small></h4>${a.answers ? `<p>${a.answers.map(esc).join('<br>')}</p>` : `<p class="open">정답이 정해지지 않은 활동입니다. 끝까지 해낸 것을 칭찬해 주세요.</p>`}</div>`).join('')}</div>
+    <div class="key-list">${acts.map((a, i) => `<div class="key-item"><h4><span>${i + 1}</span>${esc(a.title)} <small>p.${pl.pageOf[i]}</small></h4>${a.answers ? `<p>${a.answers.map(esc).join('<br>')}</p>` : `<p class="open">정답이 정해지지 않은 활동입니다. 끝까지 해낸 것을 칭찬해 주세요.</p>`}</div>`).join('')}</div>
+    <div class="track opt"><h4>My Learning Path <small>다 푼 활동에 별을 색칠해요</small></h4><ol>${acts.map((a, i) => `<li><span class="t-no">${i + 1}</span><b>${esc(a.title)}</b><small>p.${pl.pageOf[i]}</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li>`).join('')}</ol></div>
     <div class="key-foot">
       <div class="cert"><p class="c-small">This is to certify that</p><p class="c-line"></p><p class="c-small">has finished the <b>${esc(p.name)}</b> sample.</p><div class="c-stars">${icon('star', 26)}${icon('star', 26)}${icon('star', 26)}</div></div>
       <div class="key-more"><h4>정식본에서 계속됩니다</h4><p>${SPECS[p.cat].pages}쪽 정식본에는 이 샘플의 활동을 포함해 단계별 연습과 ${SPECS[p.cat].extras.join(', ')}이 들어 있습니다.</p><p class="url">kinderlyprep.com</p></div>
@@ -111,10 +159,26 @@ function bookHtml(p) {
     if (!A[type]) throw new Error(p.id + ': unknown activity ' + type);
     return A[type](opts || {});
   });
-  const pages = [cover(p, cat, book), intro(p, cat, book, acts), ...acts.map((a, i) => pageFrame(p, cat, i + 1, a)), answerKey(p, cat, acts)];
-  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(p.name)} — Kinderly Sample</title>
+  const pl = plan(acts);
+  const pages = [cover(p, cat, book), intro(p, cat, book, acts, pl), ...acts.map((a, i) => pageFrame(p, cat, i + 1, a, pl)), answerKey(p, cat, acts, pl)];
+  const file = `${p.code}-${p.id}`;
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(p.name)} 샘플 — Kinderly</title>
+<meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>${fs.readFileSync(path.join(__dirname, 'book.css'), 'utf8')}</style></head><body>${pages.join('\n')}</body></html>`;
+<style>${fs.readFileSync(path.join(__dirname, 'book.css'), 'utf8')}</style></head><body>
+<nav class="vbar" style="--c:${cat.color}"><a class="vb-home" href="../index.html">Kinderly</a><span class="vb-t"><b>${p.code}</b> ${esc(p.name)}</span><span class="vb-n"><span id="vbN">1</span> / ${pages.length}</span><a class="vb-pdf" href="${file}.pdf" download>PDF</a></nav>
+<div class="pages">${pages.join('\n')}</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  if(/[?&]embed/.test(location.search)) root.classList.add('embed');
+  function fit(){ root.style.setProperty('--z', Math.min(1,(window.innerWidth-(window.innerWidth<600?16:48))/794).toFixed(4)); }
+  fit(); window.addEventListener('resize',fit);
+  var pg=[].slice.call(document.querySelectorAll('.page')), n=document.getElementById('vbN');
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ n.textContent=pg.indexOf(e.target)+1; try{parent.postMessage({kinderlyPage:pg.indexOf(e.target)+1},'*');}catch(x){} } });},{rootMargin:'-45% 0px -45% 0px'}); pg.forEach(function(x){io.observe(x);}); }
+})();
+</script></body></html>`;
 }
 
 async function main() {
@@ -129,20 +193,24 @@ async function main() {
   const page = await browser.newPage();
   for (const p of list) {
     const html = bookHtml(p);
-    const tmp = path.join(out, '.tmp.html');
-    fs.writeFileSync(tmp, html);
-    await page.goto('file://' + tmp, { waitUntil: 'networkidle' });
+    const htmlFile = path.join(out, `${p.code}-${p.id}.html`);
+    fs.writeFileSync(htmlFile, html);
+    await page.goto('file://' + htmlFile, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
+    await page.emulateMedia({ media: 'print' });
+    const dropped = await page.evaluate(() => [...document.querySelectorAll('.opt')].filter(o => { const pg = o.closest('.page'); if (pg.scrollHeight > pg.clientHeight + 2) { o.remove(); return true; } return false; }).length);
+    if (dropped) fs.writeFileSync(htmlFile, html.replace(/<div class="track opt">[\s\S]*?<\/ol><\/div>/, ''));
     const file = path.join(out, `${p.code}-${p.id}.pdf`);
     await page.pdf({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    await page.emulateMedia({ media: 'screen' });
+    await page.evaluate(() => document.documentElement.classList.add('embed'));
     if (pngs) {
-      await page.setViewportSize({ width: 794, height: 1123 });
+      await page.setViewportSize({ width: 1000, height: 1123 });
       const n = await page.$$eval('.page', x => x.length);
       for (let i = 0; i < n; i++) await page.locator('.page').nth(i).screenshot({ path: path.join(pngDir, `${p.code}-${String(i + 1).padStart(2, '0')}.png`) });
     }
     const overflow = await page.$$eval('.page', ps => ps.map((x, i) => [i + 1, x.scrollHeight > x.clientHeight + 2]).filter(v => v[1]).map(v => v[0]));
     console.log(`${p.code} ${p.id}${overflow.length ? '  ⚠ overflow pages ' + overflow.join(',') : ''}`);
-    fs.unlinkSync(tmp);
   }
   await browser.close();
 }

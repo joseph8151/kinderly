@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sight Words 300 샘플 — Kinderly</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: 'Noto Sans KR', sans-serif; color: #1B2420; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+svg { display: inline-block; vertical-align: middle; }
+:root { --gold: #B08D4A; --gold-lt: #D9C08A; --gold-dk: #8A6B32; --ink: #1B2420; --paper: #FBF9F4; --line: #DDD5C4; --kid: 'Andika', sans-serif; --serif: 'Cormorant Garamond', 'Nanum Myeongjo', serif; }
+
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column; padding: 13mm 15mm 11mm; background: var(--paper); }
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* ---------- 머리·꼬리 ---------- */
+.ph { display: flex; align-items: center; gap: 4mm; padding-bottom: 2.6mm; border-bottom: .5mm solid var(--c); font-family: var(--serif); font-size: 10.5pt; color: var(--c); }
+.ph-code { font-weight: 600; letter-spacing: .12em; padding: .6mm 2.4mm; border: .3mm solid var(--c); border-radius: 1mm; font-size: 9pt; }
+.ph-title { font-style: italic; flex: 1; letter-spacing: .02em; }
+.ph-name { font-family: var(--kid); font-size: 10pt; color: #555; display: flex; align-items: flex-end; gap: 2mm; }
+.ph-name i { display: inline-block; width: 44mm; border-bottom: .3mm solid #999; height: 5mm; }
+.pf { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 2.4mm; border-top: .25mm solid var(--line); font-family: var(--serif); font-size: 9pt; color: #8a8576; letter-spacing: .08em; }
+.pf > span { flex: 1; }
+.pf .pn { text-align: center; font-size: 11pt; color: var(--c); font-weight: 600; }
+.pf .selfcheck { text-align: right; font-family: var(--kid); letter-spacing: 0; display: flex; justify-content: flex-end; align-items: center; gap: 1mm; }
+.selfcheck svg path, .c-stars svg path { fill: none !important; stroke: var(--gold); stroke-width: 5; }
+.selfcheck svg *:not(path) { display: none; }
+
+/* ---------- 활동 머리 ---------- */
+.act-head { display: flex; align-items: center; gap: 4mm; margin: 5mm 0 2.5mm; }
+.act-no { width: 13mm; height: 13mm; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 20pt; font-weight: 600; box-shadow: 0 0 0 .7mm var(--paper), 0 0 0 1.1mm var(--gold); flex: none; }
+.act-skill { font-family: var(--serif); font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dk); }
+.act-head h2 { font-family: var(--serif); font-size: 23pt; font-weight: 600; line-height: 1.05; color: var(--ink); }
+.act-en { font-family: var(--kid); font-size: 13.5pt; line-height: 1.35; color: var(--ink); margin-bottom: 2mm; }
+.act-kr { font-size: 8.6pt; line-height: 1.55; color: #4a514c; background: var(--soft); border-left: .9mm solid var(--c); padding: 2mm 3mm; border-radius: 0 1.5mm 1.5mm 0; margin-bottom: 4mm; }
+.act-kr b { font-weight: 700; color: var(--c); margin-right: 2mm; }
+.act-body { flex: 1; display: flex; flex-direction: column; font-family: var(--kid); font-size: 13pt; min-height: 0; }
+.act-body > * + * { margin-top: 4mm; }
+
+.no { display: inline-grid; place-items: center; width: 6.4mm; height: 6.4mm; border-radius: 50%; border: .35mm solid var(--c); color: var(--c); font-family: var(--kid); font-size: 9.5pt; font-weight: 700; flex: none; background: #fff; }
+.bub { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; border: .4mm solid #555; font-size: 9pt; color: #555; background: #fff; flex: none; }
+.blank { display: inline-block; border-bottom: .35mm solid #333; height: 6mm; vertical-align: bottom; margin: 0 1mm; }
+.wbox { display: inline-block; border: .4mm solid #444; border-radius: 1.2mm; vertical-align: middle; background: #fff; }
+.word { font-family: var(--kid); font-size: 17pt; font-weight: 700; color: var(--ink); }
+.word.sm { font-size: 13pt; }
+.tok-txt { font-family: var(--kid); font-weight: 700; display: inline-grid; place-items: center; min-width: 1.6em; color: var(--ink); }
+
+/* 카드 격자 */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; flex: 1; align-content: start; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; align-content: start; }
+.card { position: relative; background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 6mm 3mm 3.5mm; display: flex; flex-direction: column; align-items: center; gap: 2.5mm; }
+.card > .no { position: absolute; top: 2mm; left: 2mm; }
+.card p { font-size: 11.5pt; text-align: center; }
+.choices { display: flex; gap: 3mm; }
+.ltr { width: 10mm; height: 10mm; border: .3mm solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 15pt; background: var(--paper); }
+.ltr.num { width: 11mm; height: 11mm; font-size: 14pt; }
+
+/* 줄 형식 */
+.rows { display: flex; flex-direction: column; gap: 3.2mm; }
+.row { display: flex; align-items: center; gap: 4mm; background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 2.6mm 4mm; }
+.opt { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; }
+.target { display: flex; flex-direction: column; align-items: center; padding: 1.5mm 3mm; background: var(--soft); border-radius: 2mm; }
+.target small { font-size: 10pt; }
+.arrow { font-size: 18pt; color: var(--gold); margin: 0 1mm; }
+.row .opt { flex: 1; }
+
+/* 선 잇기 */
+.match { display: flex; flex-direction: column; gap: 4.5mm; padding: 2mm 10mm; background: #fff; border: .3mm solid var(--line); border-radius: 3mm; }
+.m-row { display: flex; justify-content: space-between; align-items: center; }
+.m-l, .m-r { display: flex; align-items: center; gap: 5mm; }
+.m-r { min-width: 56mm; }
+.dot { width: 3.8mm; height: 3.8mm; border-radius: 50%; background: var(--c); }
+
+.claps { display: flex; gap: 1.6mm; }
+.claps i { width: 7.5mm; height: 7.5mm; border: .35mm solid #666; border-radius: 1mm; background: #fff; }
+.sbox { display: flex; }
+.sbox i { width: 15mm; height: 15mm; border: .4mm solid #555; margin-left: -.4mm; background: #fff; }
+
+/* 따라 쓰기 */
+.trace { width: 100%; height: auto; display: block; }
+.trace-list { display: flex; flex-direction: column; gap: 3mm; }
+.trace-item { background: #fff; border: .3mm solid var(--line); border-radius: 2mm; padding: 1mm 3mm; }
+.sw { width: 100%; border-collapse: separate; border-spacing: 0 2.2mm; }
+.sw th { font-family: var(--serif); font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dk); text-align: left; padding-left: 3mm; }
+.sw td { background: #fff; border-top: .3mm solid var(--line); border-bottom: .3mm solid var(--line); padding: 1mm 3mm; vertical-align: middle; }
+.sw td:first-child { border-left: .3mm solid var(--line); border-radius: 2mm 0 0 2mm; width: 30mm; text-align: center; }
+.sw td:last-child { border-right: .3mm solid var(--line); border-radius: 0 2mm 2mm 0; }
+.sw .trace { width: 64mm; }
+
+/* 글자 격자 */
+.lgrid { display: grid; gap: 0; background: #fff; border: .4mm solid var(--c); border-radius: 2mm; overflow: hidden; }
+.lgrid span { display: grid; place-items: center; height: 15mm; font-size: 19pt; border-right: .2mm solid var(--line); border-bottom: .2mm solid var(--line); }
+.score { display: flex; justify-content: space-between; font-size: 12pt; background: var(--soft); padding: 3mm 5mm; border-radius: 2mm; }
+.score b { font-family: var(--serif); font-size: 11pt; letter-spacing: .1em; text-transform: uppercase; margin-right: 2mm; color: var(--c); }
+
+/* 단어 찾기 */
+.ws-wrap { display: flex; gap: 8mm; align-items: flex-start; }
+.ws { display: grid; flex: none; width: 118mm; background: #fff; border: .5mm solid var(--c); border-radius: 2mm; }
+.ws span { aspect-ratio: 1; display: grid; place-items: center; font-size: 18pt; text-transform: lowercase; border: .15mm solid #eee; }
+.ws-list { list-style: none; display: flex; flex-direction: column; gap: 4mm; font-size: 16pt; padding-top: 4mm; }
+.ws-list li { display: flex; align-items: center; gap: 3mm; }
+.ws-list i { width: 5.5mm; height: 5.5mm; border: .35mm solid #555; border-radius: 1mm; }
+
+/* 지문 */
+.passage { background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 5mm 7mm; position: relative; }
+.passage h3 { font-family: var(--kid); font-size: 16pt; color: var(--c); margin-bottom: 2mm; }
+.passage p { font-size: 14.5pt; line-height: 1.65; }
+.p-art { position: absolute; right: 5mm; top: 4mm; display: flex; gap: 1mm; opacity: .95; }
+.p-art svg { width: 15mm; height: 15mm; }
+.mcq { list-style: none; counter-reset: q; display: flex; flex-direction: column; gap: 3.4mm; }
+.mcq li { counter-increment: q; background: #fff; border: .3mm solid var(--line); border-radius: 2.5mm; padding: 3mm 4mm 3mm 13mm; position: relative; }
+.mcq li::before { content: counter(q); position: absolute; left: 3.5mm; top: 3mm; width: 6.4mm; height: 6.4mm; border-radius: 50%; border: .35mm solid var(--c); color: var(--c); display: grid; place-items: center; font-size: 9.5pt; font-weight: 700; background: #fff; }
+.mcq li > p { font-size: 13pt; line-height: 1.4; margin-bottom: 2mm; }
+.mc-opts { display: flex; gap: 9mm; flex-wrap: wrap; align-items: center; }
+.mc-opts > span { display: flex; align-items: center; gap: 2.4mm; font-size: 12.5pt; }
+.mcq.two { display: grid; grid-template-columns: 1fr 1fr; }
+.stem-pic { display: flex; gap: 1.5mm; flex-wrap: wrap; margin-bottom: 1.5mm; align-items: center; }
+
+/* 문장 */
+.bank { display: flex; gap: 3mm; justify-content: center; padding: 3mm; border: .4mm dashed var(--gold); border-radius: 2.5mm; background: #fff; }
+.bank span { font-size: 14pt; padding: 1mm 4mm; background: var(--soft); border-radius: 1.5mm; }
+.sent { font-size: 14pt; flex: 1; }
+.sorder { background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 3mm 4mm 1mm; display: grid; grid-template-columns: auto 1fr; column-gap: 3mm; row-gap: 1mm; align-items: center; }
+.sorder .trace { grid-column: 1 / -1; height: 15mm; }
+.cards { display: flex; gap: 2mm; flex-wrap: wrap; }
+.cards span { font-size: 14pt; padding: 1mm 3.5mm; border: .35mm solid var(--c); border-radius: 1.5mm; background: var(--soft); }
+
+/* 장면 */
+.scene { position: relative; background: linear-gradient(#EEF3F5 0 62%, #E5EBDD 62%); border: .3mm solid var(--line); border-radius: 3mm; flex: none; }
+.scene > span { position: absolute; }
+.prompts { list-style: none; counter-reset: p; display: flex; flex-direction: column; gap: 2.4mm; }
+.prompts li { counter-increment: p; position: relative; padding-left: 10mm; }
+.prompts li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 6.4mm; height: 6.4mm; border-radius: 50%; border: .35mm solid var(--c); color: var(--c); display: grid; place-items: center; font-size: 9.5pt; font-weight: 700; }
+.prompts p { font-size: 13pt; }
+.wl { display: flex; flex-direction: column; }
+.wl i { display: block; height: 10mm; border-bottom: .3mm solid #9b9b9b; }
+.wl.tall i { height: 13mm; position: relative; }
+.wl.tall i::before { content: ''; position: absolute; left: 0; right: 0; top: 6.5mm; border-top: .25mm dashed #d6a59b; }
+
+.qr { display: flex; align-items: center; gap: 3mm; font-size: 9.5pt; color: #777; font-family: 'Noto Sans KR', sans-serif; }
+.qr b { font-family: var(--serif); font-size: 11pt; color: var(--c); margin-right: 1mm; letter-spacing: .06em; }
+
+.follow { background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 3mm 4mm; }
+.follow p { display: flex; gap: 3mm; align-items: center; font-size: 13.5pt; margin-bottom: 1.5mm; }
+.f-icons { display: flex; justify-content: space-around; }
+
+.drawbox { flex: 1; min-height: 70mm; border: .4mm dashed var(--gold); border-radius: 3mm; background: #fff; position: relative; }
+.drawbox span { position: absolute; left: 4mm; top: 3mm; font-family: var(--serif); font-style: italic; font-size: 11pt; color: var(--gold-dk); }
+.starter { font-size: 14.5pt; color: var(--c); }
+
+.seq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+.panel { position: relative; background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 6mm 4mm 4mm; display: flex; flex-direction: column; align-items: center; gap: 2mm; }
+.panel p { font-size: 13pt; }
+.nbox { position: absolute; top: 3mm; right: 3mm; width: 11mm; height: 11mm; border: .45mm solid var(--c); border-radius: 1.5mm; }
+.say { background: var(--soft); border-radius: 2.5mm; padding: 4mm 5mm; font-size: 13pt; }
+.say b { color: var(--c); margin-right: 2mm; }
+
+/* 수학 */
+.scat { display: flex; flex-wrap: wrap; gap: 1.2mm; justify-content: center; max-width: 52mm; min-height: 22mm; align-content: center; }
+.grp { display: flex; flex-direction: column; align-items: center; gap: 2mm; flex: 1; background: var(--paper); border-radius: 2mm; padding: 2mm; }
+.grp .scat { max-width: 60mm; }
+.vs { font-family: var(--serif); font-style: italic; font-size: 13pt; color: var(--gold-dk); }
+.eq .grp { flex: none; min-width: 34mm; }
+.op { font-size: 16pt; white-space: nowrap; }
+.tf .frame { display: grid; grid-template-columns: repeat(5, 1fr); border: .5mm solid var(--ink); width: 70mm; }
+.tf .frame i { aspect-ratio: 1; border: .25mm solid var(--ink); display: grid; place-items: center; }
+.tf .frame b { width: 70%; height: 70%; border-radius: 50%; background: var(--c); }
+.tf p { font-size: 11.5pt; display: flex; align-items: center; gap: 1.5mm; }
+.shape-field { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4mm 7mm; padding: 6mm; background: #fff; border: .3mm solid var(--line); border-radius: 3mm; }
+.tally { width: 100%; border-collapse: collapse; background: #fff; }
+.tally th, .tally td { border: .3mm solid #888; text-align: center; padding: 2mm; }
+.tally th small { display: block; font-size: 10pt; font-weight: 400; }
+.tally td { height: 15mm; }
+.pat { gap: 3mm; }
+.seqs { display: flex; align-items: center; gap: 1.5mm; flex: 1.6; }
+.qbox { width: 14mm; height: 14mm; border: .45mm dashed var(--c); border-radius: 2mm; display: grid; place-items: center; font-size: 16pt; color: var(--c); flex: none; }
+.pat-opts { display: flex; gap: 3mm; padding-left: 4mm; border-left: .3mm solid var(--line); }
+.meas { gap: 4mm; }
+.ribbon-wrap { flex: 1; }
+.ribbon { height: 7mm; border-radius: 1mm 3.5mm 3.5mm 1mm; margin-bottom: 1.2mm; }
+.cubes { display: flex; }
+.cubes i { width: 12mm; height: 6mm; border: .3mm solid #777; background: #F3ECDD; margin-right: -.3mm; }
+.unit { font-size: 11pt; }
+.nl { gap: 1mm; flex-wrap: nowrap; }
+.nb { width: 15mm; height: 15mm; display: grid; place-items: center; font-size: 17pt; background: var(--soft); border-radius: 1.5mm; flex: none; }
+.dash { width: 3mm; border-top: .3mm solid #999; }
+.wp { background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 3.5mm 5mm; display: flex; flex-direction: column; gap: 2mm; }
+.wp > p:first-child { display: flex; gap: 3mm; font-size: 13.5pt; line-height: 1.45; }
+.wp-art { min-height: 14mm; display: flex; justify-content: center; }
+.wp-art .scat { max-width: 150mm; }
+.ans { text-align: right; font-size: 13pt; }
+.barm { padding: 1mm 8mm; }
+.bar { display: flex; height: 11mm; border: .45mm solid var(--ink); }
+.bar span { display: grid; place-items: center; font-size: 13pt; border-right: .45mm solid var(--ink); }
+.bar span:first-child { background: var(--soft); }
+.bar span:last-child { border-right: 0; background: #fff; }
+.brace { text-align: center; border-top: .4mm solid var(--ink); margin-top: 2mm; padding-top: 1mm; position: relative; font-size: 13pt; }
+.brace::before, .brace::after { content: ''; position: absolute; top: -2.4mm; height: 2mm; border-left: .4mm solid var(--ink); }
+.brace::before { left: 0; } .brace::after { right: 0; }
+.time { display: flex; gap: 1.5mm; align-items: center; font-size: 16pt; }
+.pgraph { display: flex; justify-content: center; gap: 10mm; padding: 4mm; background: #fff; border: .3mm solid var(--line); border-radius: 3mm; }
+.pgraph .col { display: flex; flex-direction: column; align-items: center; gap: 1.5mm; }
+.pgraph .stack { display: flex; flex-direction: column; border: .3mm solid #888; }
+.pgraph .stack i { width: 15mm; height: 12mm; border-bottom: .2mm solid #ccc; display: grid; place-items: center; }
+.pgraph .stack i:last-child { border-bottom: 0; }
+.bal { gap: 1mm; }
+.pans { display: flex; justify-content: space-between; width: 62mm; margin-top: -26mm; margin-bottom: 14mm; }
+.pans span { width: 24mm; display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: .6mm; align-content: flex-start; }
+.cube { width: 5.6mm; height: 5.6mm; background: #E8C468; border: .3mm solid #9a7a2a; display: inline-block; }
+.bal p { display: flex; align-items: center; gap: 1.5mm; font-size: 12pt; }
+
+/* 추론 */
+.setbox { display: flex; gap: 1mm; padding: 1.5mm 2.5mm; background: var(--soft); border-radius: 2mm; }
+.ana { gap: 3mm; }
+.pairbox { display: flex; align-items: center; gap: 1.5mm; padding: 1.5mm 2.5mm; background: var(--soft); border-radius: 2mm; }
+.pairbox > span:not(.qbox) { color: var(--gold-dk); font-size: 14pt; }
+.ana .pairbox + .pairbox { margin-right: 2mm; }
+.mx { gap: 4mm; }
+.mgrid { display: grid; grid-template-columns: repeat(2, 22mm); gap: 0; border: .45mm solid var(--ink); }
+.mgrid i { height: 22mm; display: grid; place-items: center; border: .2mm solid #bbb; background: #fff; }
+.mgrid i.q { font-style: normal; font-size: 22pt; color: var(--c); background: var(--soft); }
+.mopts { display: flex; gap: 3mm; }
+.maze { position: relative; display: flex; justify-content: center; align-items: center; flex: 1; }
+.maze > svg { height: auto; }
+.m-from { position: absolute; left: 0; top: 4mm; }
+.m-to { position: absolute; right: 0; bottom: 4mm; }
+.stars { display: flex; justify-content: center; gap: 4mm; }
+.stars svg path { fill: none; stroke: var(--gold); stroke-width: 5; }
+.stars svg *:not(path) { display: none; }
+.sort-pics { display: flex; flex-wrap: wrap; justify-content: center; gap: 5mm 8mm; padding: 6mm 5mm; background: #fff; border: .3mm solid var(--line); border-radius: 3mm; }
+.sort-bins { display: flex; gap: 6mm; flex: 1; min-height: 60mm; margin-top: 14mm !important; }
+.bin { flex: 1; border: .5mm solid var(--c); border-radius: 0 0 6mm 6mm; border-top: 3mm solid var(--c); background: #fff; padding-top: 3mm; text-align: center; }
+.bin b { font-size: 15pt; color: var(--c); }
+.rules { padding-left: 7mm; font-size: 13pt; line-height: 1.7; background: var(--soft); border-radius: 2.5mm; padding: 3mm 4mm 3mm 10mm; }
+.ifgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; }
+.ifgrid > div { position: relative; background: #fff; border: .3mm solid var(--line); border-radius: 2.5mm; display: flex; flex-direction: column; align-items: center; padding: 5mm 0 2mm; }
+.idx { position: absolute; top: 1.5mm; left: 2.5mm; font-size: 9pt; color: #888; }
+.ifgrid i { font-style: normal; color: #bbb; font-size: 14pt; }
+.sense { gap: 3mm; }
+.yn { display: flex; flex-direction: column; gap: 1.5mm; font-size: 11.5pt; flex: none; }
+.yn > span { display: flex; align-items: center; gap: 2mm; }
+.stw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; flex: 1; }
+.stw > div { background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 3mm 4mm; }
+.stw b { font-size: 15pt; color: var(--c); display: block; }
+.stw small { font-size: 8.5pt; color: #888; font-family: 'Noto Sans KR', sans-serif; }
+.iv { background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 3mm 4.5mm; }
+.iv p:first-child { display: flex; align-items: center; gap: 3mm; font-size: 14pt; }
+.hint { font-size: 12pt; color: #6b706c; margin: 1.5mm 0 2mm 9.5mm; font-style: italic; }
+.checks { display: flex; gap: 7mm; margin-left: 9.5mm; font-size: 11pt; }
+.checks span { display: flex; align-items: center; gap: 1.8mm; }
+.checks i, .cl li i { width: 5mm; height: 5mm; border: .35mm solid #555; border-radius: 1mm; display: inline-block; flex: none; }
+.plan { width: 100%; border-collapse: separate; border-spacing: 1.6mm; }
+.plan th { font-family: var(--serif); font-size: 12pt; color: var(--c); letter-spacing: .06em; }
+.plan td { background: #fff; border: .3mm solid var(--line); border-radius: 2mm; text-align: center; padding: 3mm 1mm; height: 30mm; vertical-align: middle; }
+.plan td span { display: block; font-size: 11pt; margin-bottom: 2mm; }
+.plan td svg path { fill: none; stroke: var(--gold); stroke-width: 5; }
+.plan td svg *:not(path) { display: none; }
+.cl { display: flex; flex-direction: column; gap: 4mm; }
+.cl > div { background: #fff; border: .3mm solid var(--line); border-radius: 3mm; padding: 3.5mm 5mm; }
+.cl h4 { font-family: var(--serif); font-size: 15pt; font-weight: 600; color: var(--c); margin-bottom: 2mm; }
+.cl ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 6mm; font-size: 12pt; }
+.cl li { display: flex; align-items: center; gap: 2.4mm; }
+
+/* ---------- 표지 ---------- */
+.cover { background: var(--c); color: var(--gold-lt); padding: 0; align-items: center; justify-content: center; text-align: center; }
+.cover::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 1px, transparent 1px 5px), radial-gradient(120% 80% at 50% 35%, rgba(255,255,255,.08), rgba(0,0,0,.25)); }
+.cv-frame { position: absolute; inset: 12mm; border: .6mm solid var(--gold); }
+.cv-frame::after { content: ''; position: absolute; inset: 2.2mm; border: .25mm solid rgba(217,192,138,.6); }
+.cv-top { position: absolute; top: 24mm; left: 0; right: 0; display: flex; flex-direction: column; gap: 2mm; font-family: var(--serif); }
+.cv-top span { font-size: 17pt; letter-spacing: .5em; font-weight: 600; text-transform: uppercase; padding-left: .5em; }
+.cv-top i { font-size: 11pt; letter-spacing: .18em; opacity: .85; }
+.cv-emblem { position: relative; width: 44mm; height: 44mm; border-radius: 50%; border: .6mm solid var(--gold); display: grid; place-items: center; margin-bottom: 12mm; background: rgba(255,255,255,.06); box-shadow: 0 0 0 2mm rgba(176,141,74,.18); }
+.cv-emblem svg { filter: sepia(1) saturate(.6) brightness(1.15); opacity: .92; }
+.cv-title { position: relative; font-family: var(--serif); font-size: 38pt; font-weight: 600; line-height: 1.05; max-width: 150mm; background: linear-gradient(180deg, #F3E2B5 0%, #D9C08A 45%, #A9853F 55%, #E5CE93 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 6mm; }
+.cv-ko { position: relative; font-family: 'Nanum Myeongjo', serif; font-size: 14pt; margin-top: 6mm; color: #EDE0BE; letter-spacing: .04em; max-width: 150mm; }
+.cv-rule { position: relative; width: 26mm; height: 0; border-top: .4mm solid var(--gold); margin: 9mm 0 6mm; }
+.cv-rule::after { content: '◆'; position: absolute; left: 50%; top: -2.7mm; transform: translateX(-50%); font-size: 7pt; color: var(--gold); background: var(--c); padding: 0 2mm; }
+.cv-age { position: relative; font-family: var(--serif); font-style: italic; font-size: 16pt; letter-spacing: .1em; }
+.cv-bottom { position: absolute; bottom: 22mm; left: 24mm; right: 24mm; display: flex; justify-content: space-between; font-family: var(--serif); font-size: 10pt; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.cv-ribbon { position: absolute; top: 0; right: 26mm; width: 16mm; padding: 12mm 0 7mm; background: var(--gold); color: var(--c); font-family: var(--serif); font-weight: 600; font-size: 8pt; letter-spacing: .2em; writing-mode: vertical-rl; display: flex; align-items: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%); }
+
+/* ---------- 소개 ---------- */
+.in-head { text-align: center; padding: 10mm 0 7mm; border-bottom: .3mm solid var(--line); }
+.in-series { font-family: var(--serif); font-size: 10.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-dk); }
+.in-head h1 { font-family: var(--serif); font-size: 32pt; font-weight: 600; color: var(--c); line-height: 1.1; margin: 3mm 0; }
+.in-ko { font-family: 'Nanum Myeongjo', serif; font-size: 12pt; color: #555; }
+.in-note { margin-top: 4mm; font-size: 9pt; background: #F5EEDC; border: .3mm solid var(--gold-lt); padding: 2.5mm 4mm; border-radius: 1.5mm; color: #6b5526; }
+.in-cols { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10mm; margin-top: 7mm; }
+.in-cols h3 { font-family: 'Nanum Myeongjo', serif; font-size: 12pt; font-weight: 700; color: var(--c); margin: 5mm 0 2.4mm; padding-bottom: 1.5mm; border-bottom: .25mm solid var(--line); }
+.in-cols > div > h3:first-child { margin-top: 0; }
+.in-desc { font-size: 10pt; line-height: 1.75; color: #3d443f; margin-bottom: 2mm; }
+.in-skills { list-style: none; display: flex; flex-wrap: wrap; gap: 2mm; }
+.in-skills li { font-size: 9pt; padding: 1mm 3mm; border: .3mm solid var(--c); color: var(--c); border-radius: 5mm; font-family: var(--serif); font-size: 10.5pt; font-weight: 600; }
+.in-tips { padding-left: 5mm; font-size: 9.4pt; line-height: 1.7; color: #3d443f; }
+.in-tips li + li { margin-top: 1.2mm; }
+.toc { width: 100%; border-collapse: collapse; }
+.toc td { padding: 2.2mm 0; border-bottom: .25mm dotted #c8bfa9; vertical-align: middle; }
+.toc .tn { width: 9mm; font-family: var(--serif); font-size: 13pt; color: var(--gold-dk); font-weight: 600; }
+.toc b { font-family: var(--serif); font-size: 12.5pt; font-weight: 600; display: block; line-height: 1.15; }
+.toc small { font-size: 8pt; color: #888; letter-spacing: .04em; }
+.toc .tp { text-align: right; font-family: var(--serif); font-size: 12pt; color: var(--c); width: 10mm; }
+.in-full { margin-top: 6mm; background: var(--soft); padding: 4mm 5mm; border-radius: 2mm; }
+.in-full h3 { margin: 0 0 1.5mm; border: 0; padding: 0; }
+.in-full p { font-size: 9.4pt; line-height: 1.6; }
+.in-small { color: #777; font-size: 8.4pt !important; margin-top: 1mm; }
+.legal { margin-top: auto; margin-bottom: 3mm; font-size: 7.4pt; line-height: 1.55; color: #8a8576; padding-top: 3mm; border-top: .25mm solid var(--line); }
+.legal + .pf { margin-top: 0; }
+
+/* ---------- 정답 ---------- */
+.key-h { font-family: var(--serif); font-size: 26pt; font-weight: 600; color: var(--c); margin: 6mm 0 4mm; }
+.key-h small { font-family: 'Nanum Myeongjo', serif; font-size: 11pt; color: #888; margin-left: 3mm; font-weight: 400; }
+.key-list { columns: 2; column-gap: 8mm; }
+.key-item { break-inside: avoid; margin-bottom: 3.6mm; }
+.key-item h4 { font-family: var(--serif); font-size: 12.5pt; font-weight: 600; display: flex; align-items: baseline; gap: 2mm; border-bottom: .25mm solid var(--line); padding-bottom: 1mm; margin-bottom: 1.4mm; }
+.key-item h4 span { color: #fff; background: var(--c); width: 5.4mm; height: 5.4mm; border-radius: 50%; display: inline-grid; place-items: center; font-size: 9pt; flex: none; align-self: center; }
+.key-item h4 small { margin-left: auto; font-size: 9pt; color: #999; font-weight: 500; }
+.key-item p { font-family: var(--kid); font-size: 9.6pt; line-height: 1.5; color: #333; }
+.key-item p.open { font-family: 'Noto Sans KR', sans-serif; font-size: 8.8pt; color: #777; }
+.key-foot { margin-top: auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; padding-top: 4mm; }
+.cert { border: .6mm double var(--gold); padding: 4.5mm 6mm; text-align: center; background: #fff; font-family: var(--serif); }
+.c-small { font-size: 11pt; font-style: italic; color: #666; }
+.c-small b { font-style: normal; color: var(--c); }
+.c-line { border-bottom: .3mm solid #777; height: 10mm; margin: 0 6mm 2mm; }
+.c-stars { margin-top: 2mm; display: flex; justify-content: center; gap: 2mm; }
+.c-stars svg *:not(path) { display: none; }
+.key-more { background: var(--c); color: #EDE0BE; padding: 5mm 6mm; border-radius: 1mm; }
+.key-more h4 { font-family: 'Nanum Myeongjo', serif; font-size: 12pt; color: var(--gold-lt); margin-bottom: 2mm; }
+.key-more p { font-size: 9pt; line-height: 1.65; }
+.key-more .url { font-family: var(--serif); font-size: 12pt; letter-spacing: .14em; color: var(--gold-lt); margin-top: 2mm; }
+.key .legal { margin-top: 4mm; }
+
+/* 남는 공간을 채우도록 늘이기 */
+.act-body > .rows, .act-body > .mcq, .act-body > .grid3, .act-body > .grid2, .act-body > .match, .act-body > .trace-list, .act-body > .cl { flex: 1; }
+.act-body > .rows > *, .act-body > .mcq > li, .act-body > .trace-list > *, .act-body > .cl > * { flex: 1 1 auto; max-height: 62mm; }
+.act-body > .rows, .act-body > .mcq, .act-body > .trace-list, .act-body > .cl { justify-content: flex-start; }
+.act-body > .mcq > li { display: flex; flex-direction: column; justify-content: center; }
+.act-body > .grid3, .act-body > .grid2 { grid-auto-rows: 1fr; }
+.act-body > .grid3 > .card, .act-body > .grid2 > .card { justify-content: center; }
+.act-body > .match { justify-content: space-evenly; }
+.trace-item { display: flex; align-items: center; }
+.sorder { align-content: center; }
+
+.act-body > .lgrid { flex: 0 1 auto; }
+.lgrid span { height: 19mm; font-size: 22pt; }
+.sw { border-spacing: 0 3mm; }
+.sw td { height: 24mm; }
+.sw .word { font-size: 22pt; }
+.sw .trace { width: 100%; }
+.ws { width: 128mm; }
+.scat { max-width: 62mm; }
+.grp .scat { max-width: 66mm; }
+
+.maze > svg { width: 150mm; max-width: none; }
+.m-from { left: 2mm; top: 0; }
+.m-to { right: 2mm; bottom: 0; }
+
+.sw td { height: auto; padding: 1.5mm 3mm; }
+
+/* ---------- 표지 그림: 가운데 상징 + 둘레 아이콘 ---------- */
+.cv-art { position: relative; width: 92mm; height: 92mm; margin: 6mm 0 10mm; color: var(--gold); }
+.cv-orbit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv-core { position: absolute; left: 50%; top: 50%; width: 44mm; height: 44mm; transform: translate(-50%, -50%); border-radius: 50%; background: #FBF6EA; border: .7mm solid var(--gold); box-shadow: 0 0 0 2.2mm rgba(176,141,74,.22), 0 2mm 6mm rgba(0,0,0,.25); display: grid; place-items: center; }
+.cv-core svg { width: 30mm; height: 30mm; }
+.cv-sat { position: absolute; width: 13mm; height: 13mm; transform: translate(-50%, -50%); border-radius: 50%; background: #F6EEDC; border: .35mm solid var(--gold); display: grid; place-items: center; }
+.cv-sat svg { width: 8.6mm; height: 8.6mm; }
+
+/* ---------- 활동 쪽: 단원 · 정식본 쪽 번호 ---------- */
+.act-tt { flex: 1; }
+.act-bp { flex: none; text-align: center; border: .3mm solid var(--c); border-radius: 1.5mm; padding: 1.2mm 3mm 1mm; font-family: var(--serif); color: var(--c); line-height: 1; }
+.act-bp small { display: block; font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase; color: #8a8576; }
+.act-bp b { display: block; font-size: 17pt; font-weight: 600; margin: .6mm 0 .2mm; }
+.act-bp i { font-size: 7pt; color: #8a8576; }
+.act-prog { position: relative; height: 1.2mm; background: var(--soft); border-radius: 1mm; margin: 0 0 3mm; overflow: hidden; }
+.act-prog span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); opacity: .75; }
+.act-prog em { position: absolute; top: 0; bottom: 0; width: .5mm; background: #fff; }
+
+/* ---------- 소개 쪽: 정식본 구성표 ---------- */
+.in-cols h3 small { font-family: 'Noto Sans KR', sans-serif; font-size: 8pt; color: #999; font-weight: 400; margin-left: 2mm; letter-spacing: 0; text-transform: none; }
+.map td { padding: 1.8mm 0; }
+.map b { font-size: 11.5pt; }
+.map .pg { display: inline-block; margin: 1mm 1.2mm 0 0; padding: .3mm 1.8mm; border-radius: 1mm; background: var(--soft); color: var(--c); font-size: 7.6pt; letter-spacing: 0; }
+.map tr.fm b { color: #6f6a5e; }
+.map .tp { width: 13mm; font-size: 10.5pt; }
+
+/* ---------- 화면에서 보기 (홈페이지 샘플 뷰어) ---------- */
+.vbar { display: none; }
+@media screen {
+  html, body { background: #2A2723; }
+  body { padding: 64px 0 32px; }
+  .pages .page { zoom: var(--z, 1); margin: 0 auto 22px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .vbar { display: flex; align-items: center; gap: 14px; position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 50px; padding: 0 18px; background: rgba(28,26,23,.94); color: #EDE5D3; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; backdrop-filter: blur(6px); border-bottom: 1px solid rgba(217,192,138,.25); }
+  .vbar a { color: inherit; text-decoration: none; }
+  .vb-home { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: .14em; color: #D9C08A !important; }
+  .vb-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .9; }
+  .vb-t b { font-weight: 500; color: #D9C08A; margin-right: 6px; }
+  .vb-n { font-variant-numeric: tabular-nums; opacity: .75; }
+  .vb-pdf { border: 1px solid rgba(217,192,138,.6); padding: 5px 12px; font-size: 12px; letter-spacing: .14em; }
+  .embed body { padding: 16px 0 8px; }
+  .embed .vbar { display: none; }
+  @media (max-width: 600px) { body { padding-top: 58px; } .vbar { gap: 10px; padding: 0 12px; } .vb-t { font-size: 13px; } .pages .page { margin-bottom: 12px; } }
+}
+
+/* 정답 쪽: 학습 기록 */
+.track { margin-top: 5mm; border: .3mm solid var(--line); border-radius: 2mm; padding: 3.5mm 5mm 4mm; background: #fff; }
+.track h4 { font-family: var(--serif); font-size: 13pt; font-weight: 600; color: var(--c); margin-bottom: 2.5mm; }
+.track h4 small { font-family: 'Noto Sans KR', sans-serif; font-size: 8pt; color: #999; font-weight: 400; margin-left: 2mm; }
+.track ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+.track li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1mm; padding: 2mm 1mm; background: var(--soft); border-radius: 1.5mm; }
+.track .t-no { width: 6mm; height: 6mm; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--serif); font-size: 9pt; display: grid; place-items: center; }
+.track b { font-family: var(--serif); font-size: 9pt; font-weight: 600; line-height: 1.15; min-height: 7mm; display: flex; align-items: center; }
+.track small { font-size: 7pt; color: #8a8576; }
+
+.map td { padding: 1.5mm 0; }
+</style></head><body>
+<nav class="vbar" style="--c:#6B2A26"><a class="vb-home" href="../index.html">Kinderly</a><span class="vb-t"><b>E-03</b> Sight Words 300</span><span class="vb-n"><span id="vbN">1</span> / 10</span><a class="vb-pdf" href="E-03-sight-words-300.pdf" download>PDF</a></nav>
+<div class="pages"><section class="page cover" style="--c:#6B2A26">
+    <div class="cv-frame"></div>
+    <div class="cv-top"><span>Kinderly</span><i>English Series · E-03</i></div>
+    <div class="cv-art"><svg class="cv-orbit" viewBox="0 0 100 100"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width=".25" stroke-dasharray=".8 1.6"/><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width=".18"/></svg>
+    <div class="cv-core"><svg class="ic"  width="120" height="120" viewBox="0 0 100 100" aria-label="book"><path d="M50 28c-10-8-26-8-38-4v50c12-4 28-4 38 4z" fill="#5B86B5"/><path d="M50 28c10-8 26-8 38-4v50c-12-4-28-4-38 4z" fill="#3F6690"/><path d="M20 36c8-2 18-2 24 1M20 46c8-2 18-2 24 1M56 37c6-3 16-3 24-1M56 47c6-3 16-3 24-1" stroke="#fff" stroke-width="2" opacity=".7"/></svg></div>
+    <div class="cv-sat" style="left:50%;top:13%"><svg class="ic"  width="40" height="40" viewBox="0 0 100 100" aria-label="cat"><path d="M24 34l4-20 16 14M76 34l-4-20-16 14" fill="#E39B4E"/><ellipse cx="50" cy="52" rx="30" ry="26" fill="#E39B4E"/><path d="M29 20l3 9 6-4zM71 20l-3 9-6-4z" fill="#E8A9A2"/><circle cx="39" cy="48" r="3.2" fill="#2A2F2C"/><circle cx="40.12" cy="46.88" r="1.024" fill="#fff"/><circle cx="61" cy="48" r="3.2" fill="#2A2F2C"/><circle cx="62.12" cy="46.88" r="1.024" fill="#fff"/><path d="M46 58h8l-4 5z" fill="#E8A9A2"/><path d="M50 63c-2 4-7 5-10 2M50 63c2 4 7 5 10 2M22 56l-12-2M22 61l-12 3M78 56l12-2M78 61l12 3" stroke="#2A2F2C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><div class="cv-sat" style="left:76.16295090390226%;top:23.837049096097743%"><svg class="ic"  width="40" height="40" viewBox="0 0 100 100" aria-label="hat"><ellipse cx="50" cy="70" rx="40" ry="10" fill="#2F4A6D"/><path d="M28 70V34c0-4 3-6 6-6h32c3 0 6 2 6 6v36z" fill="#2F4A6D"/><rect x="28" y="54" width="44" height="8" fill="#C8553D"/></svg></div><div class="cv-sat" style="left:87%;top:50%"><svg class="ic"  width="40" height="40" viewBox="0 0 100 100" aria-label="fish"><path d="M16 50c14-22 44-22 58 0-14 22-44 22-58 0z" fill="#5B86B5"/><path d="M72 50l18-14v28z" fill="#3F6690"/><path d="M40 36c-6 8-6 20 0 28" stroke="#3F6690" stroke-width="3" fill="none"/><circle cx="28" cy="47" r="3.2" fill="#2A2F2C"/><circle cx="29.12" cy="45.88" r="1.024" fill="#fff"/></svg></div><div class="cv-sat" style="left:76.16295090390226%;top:76.16295090390226%"><svg class="ic"  width="40" height="40" viewBox="0 0 100 100" aria-label="kite"><path d="M50 10l24 30-24 34-24-34z" fill="#C8553D"/><path d="M50 10v64M26 40h48" stroke="#fff" stroke-width="2"/><path d="M50 74c-6 6 6 8 0 14s6 8 0 10" stroke="#2A2F2C" stroke-width="2" fill="none"/><path d="M44 84l-6-2 2 6zM56 92l6-2-2 6z" fill="#E8C468"/></svg></div><div class="cv-sat" style="left:50%;top:87%"><svg class="ic"  width="40" height="40" viewBox="0 0 100 100" aria-label="bee"><path d="M30 40c-6-14 6-22 14-12M58 30c4-14 20-10 12 6" fill="#BFD6EA" stroke="#3F6690" stroke-width="2"/><ellipse cx="50" cy="56" rx="28" ry="20" fill="#E8C468"/><path d="M42 37c-4 12-4 26 0 38M56 37c4 12 4 26 0 38" stroke="#2A2F2C" stroke-width="7"/><path d="M78 56l10 0" stroke="#2A2F2C" stroke-width="3"/><circle cx="30" cy="52" r="3.2" fill="#2A2F2C"/><circle cx="31.12" cy="50.88" r="1.024" fill="#fff"/></svg></div><div class="cv-sat" style="left:23.837049096097743%;top:76.16295090390226%"><svg class="ic"  width="40" height="40" viewBox="0 0 100 100" aria-label="apple"><path d="M50 30c-8-6-26-6-30 10-4 17 6 36 16 40 5 2 9 0 14-1 5 1 9 3 14 1 10-4 20-23 16-40-4-16-22-16-30-10z" fill="#C8553D"/><path d="M50 31c0-8 2-14 6-18" stroke="#77553A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 22c6-8 16-8 20-5-4 7-13 9-20 5z" fill="#6E9B6A"/><ellipse cx="34" cy="44" rx="4" ry="8" fill="#fff" opacity=".35"/></svg></div><div class="cv-sat" style="left:13%;top:50.00000000000001%"><svg class="ic"  width="40" height="40" viewBox="0 0 100 100" aria-label="pen"><g transform="rotate(-40 50 50)"><rect x="14" y="43" width="56" height="14" rx="3" fill="#5B86B5"/><rect x="24" y="40" width="22" height="4" rx="2" fill="#3F6690"/><path d="M70 43l16 7-16 7z" fill="#A3A8AD"/></g></svg></div>
+  </div>
+    <h1 class="cv-title">Sight Words 300</h1>
+    <p class="cv-ko">빈출 영어 단어 300</p>
+    <div class="cv-rule"></div>
+    <p class="cv-age">Ages 5–6</p>
+    <div class="cv-bottom"><span>Sample Edition · 10 of 100 pages</span><span>kinderlyprep.com</span></div>
+    <span class="cv-ribbon">SAMPLE</span>
+  </section>
+<section class="page intro" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span></span></header>
+    <div class="in-head">
+      <p class="in-series">E · English Series — 심화 영어</p>
+      <h1>Sight Words 300</h1>
+      <p class="in-ko">빈출 영어 단어 300 · 만 5~6세</p>
+    </div>
+    
+    <div class="in-cols">
+      <div>
+        <h3>이 책은</h3>
+        <p class="in-desc">Dolch·Fry 빈출 단어 300개를 읽기·쓰기·문장 속 활용까지 단계별로 익힙니다.</p>
+        
+        <h3>다루는 내용</h3>
+        <ul class="in-skills"><li>Dolch List</li><li>Fry List</li><li>Word Recognition</li><li>Sentence Use</li></ul>
+        <h3>이렇게 사용하세요</h3>
+        <ol class="in-tips"><li>소리 내어 말하는 활동이 많습니다. 조용히 풀기보다 크게 읽게 하세요.</li><li>하루 2쪽 이하로, 짧고 자주 하는 편이 효과적입니다.</li><li>틀린 발음은 고쳐 주기보다 올바른 발음으로 한 번 더 말해 주세요.</li></ol>
+        <div class="in-full"><h3>정식본 구성</h3><p>100쪽 · 영어 지시문 · QR 원어민 음원 · 플래시카드 · 학부모 가이드</p><p class="in-small">이 샘플은 정식본에서 고른 7개 활동입니다.</p></div>
+      </div>
+      <div>
+        <h3>정식본 100쪽 구성 <small>샘플에 담긴 쪽 표시</small></h3>
+        <table class="toc map">
+          <tr class="fm"><td class="tn">·</td><td><b>Welcome &amp; How to Use</b><small>책 소개 · 공부 계획표</small></td><td class="tp">1–4</td></tr>
+          <tr><td class="tn">1</td><td><b>High-Frequency Words</b><small><span class="pg">p.11 Dolch Pre-Primer 1</span><span class="pg">p.16 Dolch Pre-Primer 2</span><span class="pg">p.21 Fry First 100</span></small></td><td class="tp">5–26</td></tr><tr><td class="tn">2</td><td><b>Word Recognition</b><small><span class="pg">p.35 Word Hunt</span><span class="pg">p.41 Speed Read</span></small></td><td class="tp">27–48</td></tr><tr><td class="tn">3</td><td><b>Sentence Use</b><small><span class="pg">p.60 Sight Words in Sentences</span></small></td><td class="tp">49–70</td></tr><tr><td class="tn">4</td><td><b>Sentence Structure</b><small><span class="pg">p.82 Build a Sentence</span></small></td><td class="tp">71–92</td></tr>
+          <tr class="fm"><td class="tn">✓</td><td><b>Review Test · Answer Key</b><small>단원 종합 평가 93–96 · 정답과 수료증 97–100</small></td><td class="tp">93–100</td></tr>
+        </table>
+      </div>
+    </div>
+    
+    <footer class="pf"><span>Kinderly · Sample Edition</span><span class="pn">2</span><span></span></footer>
+  </section>
+<section class="page sheet" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span class="ph-name">Name <i></i></span></header>
+    <div class="act-head"><span class="act-no">1</span><div class="act-tt"><p class="act-skill">Unit 1 · High-Frequency Words</p><h2>Dolch Pre-Primer 1</h2></div><div class="act-bp"><small>Book page</small><b>11</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:11%"></span><em style="left:5%"></em><em style="left:27%"></em><em style="left:49%"></em><em style="left:71%"></em></div>
+    <p class="act-en">Read the word. Trace it. Then write it on your own.</p>
+    <p class="act-kr"><b>부모님께</b>빈출 단어는 소리로 풀기보다 한눈에 읽도록 연습합니다. 읽기 → 따라 쓰기 → 혼자 쓰기 순서로 하세요.</p>
+    <div class="act-body"><table class="sw"><tr><th>Read</th><th>Trace</th><th>Write</th></tr><tr><td class="word">the</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">the</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">and</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">and</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">see</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">see</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">like</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">like</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">is</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">is</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">can</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">can</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr></table></div>
+    <footer class="pf"><span>Kinderly · Sample 3 / 10</span><span class="pn">11</span><span class="selfcheck">How did I do? <svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></span></footer>
+  </section>
+<section class="page sheet" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span class="ph-name">Name <i></i></span></header>
+    <div class="act-head"><span class="act-no">2</span><div class="act-tt"><p class="act-skill">Unit 1 · High-Frequency Words</p><h2>Dolch Pre-Primer 2</h2></div><div class="act-bp"><small>Book page</small><b>16</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:16%"></span><em style="left:5%"></em><em style="left:27%"></em><em style="left:49%"></em><em style="left:71%"></em></div>
+    <p class="act-en">Read the word. Trace it. Then write it on your own.</p>
+    <p class="act-kr"><b>부모님께</b>빈출 단어는 소리로 풀기보다 한눈에 읽도록 연습합니다. 읽기 → 따라 쓰기 → 혼자 쓰기 순서로 하세요.</p>
+    <div class="act-body"><table class="sw"><tr><th>Read</th><th>Trace</th><th>Write</th></tr><tr><td class="word">look</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">look</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">here</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">here</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">my</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">my</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">you</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">you</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">we</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">we</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">go</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">go</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr></table></div>
+    <footer class="pf"><span>Kinderly · Sample 4 / 10</span><span class="pn">16</span><span class="selfcheck">How did I do? <svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></span></footer>
+  </section>
+<section class="page sheet" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span class="ph-name">Name <i></i></span></header>
+    <div class="act-head"><span class="act-no">3</span><div class="act-tt"><p class="act-skill">Unit 1 · High-Frequency Words</p><h2>Fry First 100</h2></div><div class="act-bp"><small>Book page</small><b>21</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:21%"></span><em style="left:5%"></em><em style="left:27%"></em><em style="left:49%"></em><em style="left:71%"></em></div>
+    <p class="act-en">Read the word. Trace it. Then write it on your own.</p>
+    <p class="act-kr"><b>부모님께</b>빈출 단어는 소리로 풀기보다 한눈에 읽도록 연습합니다. 읽기 → 따라 쓰기 → 혼자 쓰기 순서로 하세요.</p>
+    <div class="act-body"><table class="sw"><tr><th>Read</th><th>Trace</th><th>Write</th></tr><tr><td class="word">said</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">said</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">was</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">was</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">have</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">have</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">they</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">they</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">come</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">come</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr><tr><td class="word">what</td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/><text x="150" y="74" font-size="58" text-anchor="middle" font-family="Andika, sans-serif" fill="none" stroke="#A3A8AD" stroke-width="1.6" stroke-dasharray="4 4">what</text></svg></td><td><svg class="trace" viewBox="0 0 300 92" preserveAspectRatio="none"><path d="M0 16H300M0 74H300" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H300" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H300" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></td></tr></table></div>
+    <footer class="pf"><span>Kinderly · Sample 5 / 10</span><span class="pn">21</span><span class="selfcheck">How did I do? <svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></span></footer>
+  </section>
+<section class="page sheet" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span class="ph-name">Name <i></i></span></header>
+    <div class="act-head"><span class="act-no">4</span><div class="act-tt"><p class="act-skill">Unit 2 · Word Recognition</p><h2>Word Hunt</h2></div><div class="act-bp"><small>Book page</small><b>35</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:35%"></span><em style="left:5%"></em><em style="left:27%"></em><em style="left:49%"></em><em style="left:71%"></em></div>
+    <p class="act-en">Find each word in the puzzle. Words go across → or down ↓.</p>
+    <p class="act-kr"><b>부모님께</b>단어는 가로(→)나 세로(↓)로만 숨어 있어요. 찾은 단어에 동그라미 하고 아래 목록에 체크하세요.</p>
+    <div class="act-body"><div class="ws-wrap"><div class="ws" style="grid-template-columns:repeat(8,1fr)"><span>b</span><span>r</span><span>s</span><span>a</span><span>i</span><span>d</span><span>w</span><span>k</span><span>w</span><span>l</span><span>o</span><span>o</span><span>k</span><span>t</span><span>p</span><span>j</span><span>c</span><span>e</span><span>a</span><span>c</span><span>p</span><span>r</span><span>f</span><span>a</span><span>y</span><span>l</span><span>c</span><span>h</span><span>h</span><span>a</span><span>v</span><span>e</span><span>o</span><span>u</span><span>i</span><span>g</span><span>h</span><span>e</span><span>r</span><span>e</span><span>u</span><span>k</span><span>t</span><span>n</span><span>e</span><span>h</span><span>g</span><span>a</span><span>y</span><span>p</span><span>l</span><span>m</span><span>u</span><span>w</span><span>d</span><span>e</span><span>g</span><span>c</span><span>o</span><span>m</span><span>e</span><span>g</span><span>w</span><span>l</span></div><ul class="ws-list"><li><i></i>look</li><li><i></i>here</li><li><i></i>you</li><li><i></i>come</li><li><i></i>said</li><li><i></i>have</li></ul></div></div>
+    <footer class="pf"><span>Kinderly · Sample 6 / 10</span><span class="pn">35</span><span class="selfcheck">How did I do? <svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></span></footer>
+  </section>
+<section class="page sheet" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span class="ph-name">Name <i></i></span></header>
+    <div class="act-head"><span class="act-no">5</span><div class="act-tt"><p class="act-skill">Unit 2 · Word Recognition</p><h2>Speed Read</h2></div><div class="act-bp"><small>Book page</small><b>41</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:41%"></span><em style="left:5%"></em><em style="left:27%"></em><em style="left:49%"></em><em style="left:71%"></em></div>
+    <p class="act-en">Point to each letter and say its name. How many can you read in one minute?</p>
+    <p class="act-kr"><b>부모님께</b>타이머를 1분에 맞추고, 아이가 왼쪽부터 글자 이름을 말하게 하세요. 맞게 읽은 수를 아래 칸에 적어 날짜별로 비교합니다.</p>
+    <div class="act-body"><div class="lgrid" style="grid-template-columns:repeat(6,1fr)"><span>and</span><span>is</span><span>we</span><span>and</span><span>go</span><span>go</span><span>can</span><span>can</span><span>look</span><span>is</span><span>my</span><span>you</span><span>my</span><span>you</span><span>you</span><span>the</span><span>can</span><span>here</span><span>we</span><span>the</span><span>you</span><span>go</span><span>like</span><span>is</span><span>we</span><span>see</span><span>go</span><span>see</span><span>here</span><span>look</span><span>look</span><span>the</span><span>can</span><span>the</span><span>you</span><span>go</span></div>
+      <div class="score"><div><b>1st try</b><span class="blank" style="width:22mm"></span> / 36</div><div><b>2nd try</b><span class="blank" style="width:22mm"></span> / 36</div><div><b>3rd try</b><span class="blank" style="width:22mm"></span> / 36</div></div></div>
+    <footer class="pf"><span>Kinderly · Sample 7 / 10</span><span class="pn">41</span><span class="selfcheck">How did I do? <svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></span></footer>
+  </section>
+<section class="page sheet" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span class="ph-name">Name <i></i></span></header>
+    <div class="act-head"><span class="act-no">6</span><div class="act-tt"><p class="act-skill">Unit 3 · Sentence Use</p><h2>Sight Words in Sentences</h2></div><div class="act-bp"><small>Book page</small><b>60</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:60%"></span><em style="left:5%"></em><em style="left:27%"></em><em style="left:49%"></em><em style="left:71%"></em></div>
+    <p class="act-en">Look at the picture. Write the missing word from the word bank.</p>
+    <p class="act-kr"><b>부모님께</b>그림을 보고 상자 속 단어 중 알맞은 것을 빈칸에 쓰세요.</p>
+    <div class="act-body"><div class="bank"><span>is</span><span>like</span><span>my</span><span>see</span><span>We</span></div><div class="rows"><div class="row"><span class="no">1</span><svg class="ic"  width="64" height="64" viewBox="0 0 100 100" aria-label="dog"><ellipse cx="50" cy="54" rx="26" ry="24" fill="#9A7150"/><path d="M26 36c-12 2-14 26-4 32 6-6 8-20 4-32zM74 36c12 2 14 26 4 32-6-6-8-20-4-32z" fill="#77553A"/><ellipse cx="50" cy="64" rx="13" ry="10" fill="#F4E9D8"/><circle cx="41" cy="50" r="3.2" fill="#2A2F2C"/><circle cx="42.12" cy="48.88" r="1.024" fill="#fff"/><circle cx="59" cy="50" r="3.2" fill="#2A2F2C"/><circle cx="60.12" cy="48.88" r="1.024" fill="#fff"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="#2A2F2C"/><path d="M50 64v4M44 70c3 3 9 3 12 0" stroke="#2A2F2C" stroke-width="2" fill="none"/></svg><p class="sent">I <span class="blank" style="width:30mm"></span> a dog.</p></div><div class="row"><span class="no">2</span><svg class="ic"  width="64" height="64" viewBox="0 0 100 100" aria-label="cat"><path d="M24 34l4-20 16 14M76 34l-4-20-16 14" fill="#E39B4E"/><ellipse cx="50" cy="52" rx="30" ry="26" fill="#E39B4E"/><path d="M29 20l3 9 6-4zM71 20l-3 9-6-4z" fill="#E8A9A2"/><circle cx="39" cy="48" r="3.2" fill="#2A2F2C"/><circle cx="40.12" cy="46.88" r="1.024" fill="#fff"/><circle cx="61" cy="48" r="3.2" fill="#2A2F2C"/><circle cx="62.12" cy="46.88" r="1.024" fill="#fff"/><path d="M46 58h8l-4 5z" fill="#E8A9A2"/><path d="M50 63c-2 4-7 5-10 2M50 63c2 4 7 5 10 2M22 56l-12-2M22 61l-12 3M78 56l12-2M78 61l12 3" stroke="#2A2F2C" stroke-width="2" fill="none" stroke-linecap="round"/></svg><p class="sent">The cat <span class="blank" style="width:30mm"></span> big.</p></div><div class="row"><span class="no">3</span><svg class="ic"  width="64" height="64" viewBox="0 0 100 100" aria-label="bus"><rect x="10" y="26" width="80" height="44" rx="8" fill="#E8C468"/><rect x="16" y="33" width="16" height="14" rx="2" fill="#BFD6EA"/><rect x="36" y="33" width="16" height="14" rx="2" fill="#BFD6EA"/><rect x="56" y="33" width="16" height="14" rx="2" fill="#BFD6EA"/><rect x="76" y="33" width="9" height="22" rx="2" fill="#BFD6EA"/><rect x="10" y="54" width="62" height="4" fill="#D9AE45"/><circle cx="28" cy="72" r="8" fill="#2A2F2C"/><circle cx="72" cy="72" r="8" fill="#2A2F2C"/><circle cx="28" cy="72" r="3" fill="#A3A8AD"/><circle cx="72" cy="72" r="3" fill="#A3A8AD"/></svg><p class="sent"><span class="blank" style="width:30mm"></span> go on the bus.</p></div><div class="row"><span class="no">4</span><svg class="ic"  width="64" height="64" viewBox="0 0 100 100" aria-label="cake"><rect x="20" y="50" width="60" height="30" rx="4" fill="#E8A9A2"/><path d="M20 58c8 6 12-4 20 2s12-4 20 2 12-4 20 2v-10H20z" fill="#fff"/><rect x="16" y="78" width="68" height="6" rx="3" fill="#A3A8AD"/><rect x="47" y="30" width="6" height="20" fill="#BFD6EA"/><path d="M50 16c5 6 4 12 0 13-4-1-5-7 0-13z" fill="#E39B4E"/></svg><p class="sent">I <span class="blank" style="width:30mm"></span> cake.</p></div><div class="row"><span class="no">5</span><svg class="ic"  width="64" height="64" viewBox="0 0 100 100" aria-label="ball"><circle cx="50" cy="52" r="34" fill="#5B86B5"/><path d="M18 46c20 6 44 6 64 0M30 24c10 16 12 40 4 58M70 24c-10 16-12 40-4 58" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/></svg><p class="sent">Look at <span class="blank" style="width:30mm"></span> ball.</p></div></div></div>
+    <footer class="pf"><span>Kinderly · Sample 8 / 10</span><span class="pn">60</span><span class="selfcheck">How did I do? <svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></span></footer>
+  </section>
+<section class="page sheet" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span class="ph-name">Name <i></i></span></header>
+    <div class="act-head"><span class="act-no">7</span><div class="act-tt"><p class="act-skill">Unit 4 · Sentence Structure</p><h2>Build a Sentence</h2></div><div class="act-bp"><small>Book page</small><b>82</b><i>of 100</i></div></div>
+    <div class="act-prog"><span style="width:82%"></span><em style="left:5%"></em><em style="left:27%"></em><em style="left:49%"></em><em style="left:71%"></em></div>
+    <p class="act-en">Put the words in order to make a sentence. Write it on the line.</p>
+    <p class="act-kr"><b>부모님께</b>단어 카드를 순서대로 배열해 문장을 만들고 줄에 쓰세요. 첫 글자는 대문자, 끝에는 마침표!</p>
+    <div class="act-body"><div class="rows"><div class="sorder"><span class="no">1</span><div class="cards"><span>cat</span><span>I</span><span>a</span><span>see</span></div><svg class="trace" viewBox="0 0 680 92" preserveAspectRatio="none"><path d="M0 16H680M0 74H680" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H680" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H680" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></div><div class="sorder"><span class="no">2</span><div class="cards"><span>The</span><span>can</span><span>dog</span><span>run</span></div><svg class="trace" viewBox="0 0 680 92" preserveAspectRatio="none"><path d="M0 16H680M0 74H680" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H680" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H680" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></div><div class="sorder"><span class="no">3</span><div class="cards"><span>We</span><span>play</span><span>to</span><span>like</span></div><svg class="trace" viewBox="0 0 680 92" preserveAspectRatio="none"><path d="M0 16H680M0 74H680" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H680" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H680" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></div><div class="sorder"><span class="no">4</span><div class="cards"><span>is</span><span>My</span><span>red</span><span>hat</span></div><svg class="trace" viewBox="0 0 680 92" preserveAspectRatio="none"><path d="M0 16H680M0 74H680" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H680" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H680" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></div><div class="sorder"><span class="no">5</span><div class="cards"><span>is</span><span>sun</span><span>The</span><span>hot</span></div><svg class="trace" viewBox="0 0 680 92" preserveAspectRatio="none"><path d="M0 16H680M0 74H680" stroke="#2F4A6D" stroke-width="1.4" opacity=".55"/><path d="M0 45H680" stroke="#C8553D" stroke-width="1.2" stroke-dasharray="7 6" opacity=".6"/><path d="M0 90H680" stroke="#2F4A6D" stroke-width=".8" opacity=".25"/></svg></div></div></div>
+    <footer class="pf"><span>Kinderly · Sample 9 / 10</span><span class="pn">82</span><span class="selfcheck">How did I do? <svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="16" height="16" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></span></footer>
+  </section>
+<section class="page key" style="--c:#6B2A26;--soft:#EFE3DF">
+    <header class="ph"><span class="ph-code">E-03</span><span class="ph-title">Sight Words 300</span><span></span></header>
+    <h1 class="key-h">Answer Key <small>정답과 풀이</small></h1>
+    <div class="key-list"><div class="key-item"><h4><span>1</span>Dolch Pre-Primer 1 <small>p.11</small></h4><p class="open">정답이 정해지지 않은 활동입니다. 끝까지 해낸 것을 칭찬해 주세요.</p></div><div class="key-item"><h4><span>2</span>Dolch Pre-Primer 2 <small>p.16</small></h4><p class="open">정답이 정해지지 않은 활동입니다. 끝까지 해낸 것을 칭찬해 주세요.</p></div><div class="key-item"><h4><span>3</span>Fry First 100 <small>p.21</small></h4><p class="open">정답이 정해지지 않은 활동입니다. 끝까지 해낸 것을 칭찬해 주세요.</p></div><div class="key-item"><h4><span>4</span>Word Hunt <small>p.35</small></h4><p>look: 가로 2행 2열부터<br>here: 가로 5행 5열부터<br>you: 세로 4행 1열부터<br>come: 가로 8행 2열부터<br>said: 가로 1행 3열부터<br>have: 가로 4행 5열부터</p></div><div class="key-item"><h4><span>5</span>Speed Read <small>p.41</small></h4><p>정답 없음 — 1분 동안 맞게 읽은 글자 수를 기록합니다. 틀리거나 3초 넘게 멈춘 글자는 세지 않습니다.</p></div><div class="key-item"><h4><span>6</span>Sight Words in Sentences <small>p.60</small></h4><p>1. see<br>2. is<br>3. We<br>4. like<br>5. my</p></div><div class="key-item"><h4><span>7</span>Build a Sentence <small>p.82</small></h4><p>1. I see a cat.<br>2. The dog can run.<br>3. We like to play.<br>4. My hat is red.<br>5. The sun is hot.</p></div></div>
+    <div class="track opt"><h4>My Learning Path <small>다 푼 활동에 별을 색칠해요</small></h4><ol><li><span class="t-no">1</span><b>Dolch Pre-Primer 1</b><small>p.11</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li><li><span class="t-no">2</span><b>Dolch Pre-Primer 2</b><small>p.16</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li><li><span class="t-no">3</span><b>Fry First 100</b><small>p.21</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li><li><span class="t-no">4</span><b>Word Hunt</b><small>p.35</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li><li><span class="t-no">5</span><b>Speed Read</b><small>p.41</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li><li><span class="t-no">6</span><b>Sight Words in Sentences</b><small>p.60</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li><li><span class="t-no">7</span><b>Build a Sentence</b><small>p.82</small><svg class="t-star" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="none" stroke="#B8AE98" stroke-width="1.3" stroke-linejoin="round"/></svg></li></ol></div>
+    <div class="key-foot">
+      <div class="cert"><p class="c-small">This is to certify that</p><p class="c-line"></p><p class="c-small">has finished the <b>Sight Words 300</b> sample.</p><div class="c-stars"><svg class="ic"  width="26" height="26" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="26" height="26" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ic"  width="26" height="26" viewBox="0 0 100 100" aria-label="star"><path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#E8C468" stroke="#D9AE45" stroke-width="2" stroke-linejoin="round"/></svg></div></div>
+      <div class="key-more"><h4>정식본에서 계속됩니다</h4><p>100쪽 정식본에는 이 샘플의 활동을 포함해 단계별 연습과 QR 원어민 음원, 플래시카드, 학부모 가이드이 들어 있습니다.</p><p class="url">kinderlyprep.com</p></div>
+    </div>
+    
+    <footer class="pf"><span>Kinderly · Sample Edition</span><span class="pn">10</span><span></span></footer>
+  </section></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  if(/[?&]embed/.test(location.search)) root.classList.add('embed');
+  function fit(){ root.style.setProperty('--z', Math.min(1,(window.innerWidth-(window.innerWidth<600?16:48))/794).toFixed(4)); }
+  fit(); window.addEventListener('resize',fit);
+  var pg=[].slice.call(document.querySelectorAll('.page')), n=document.getElementById('vbN');
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ n.textContent=pg.indexOf(e.target)+1; try{parent.postMessage({kinderlyPage:pg.indexOf(e.target)+1},'*');}catch(x){} } });},{rootMargin:'-45% 0px -45% 0px'}); pg.forEach(function(x){io.observe(x);}); }
+})();
+</script></body></html>

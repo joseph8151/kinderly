@@ -43,6 +43,7 @@
         <a href="#sets">세트</a>
         <a href="#series">시리즈</a>
         <a href="#shop">낱권</a>
+        <a href="#samples">샘플 보기</a>
         <a href="#guide">나이별로 보기</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
@@ -135,11 +136,28 @@
       </div>
     </section>
 
+    <!-- SAMPLES -->
+    <section class="section" id="samples">
+      <div class="wrap">
+        <div class="head">
+          <h2><span class="num">IV.</span>샘플 미리 보기</h2>
+          <p>50권 모두 정식본에서 고른 10쪽을 미리 보실 수 있습니다. 표지, 정식본 100쪽 구성, 활동 7쪽, 정답까지 그대로 담았습니다.</p>
+        </div>
+        <div class="smp">
+          <div class="smp__tabs" id="smpTabs" role="tablist" aria-label="시리즈별 샘플"></div>
+          <div class="smp__panel">
+            <div class="smp__intro" id="smpIntro"></div>
+            <ol class="smp__list" id="smpList"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- AGE GUIDE -->
     <section class="section" id="guide">
       <div class="wrap guide">
         <div class="guide__side">
-          <h2><span class="num">IV.</span>아이가 몇 살인가요?</h2>
+          <h2><span class="num">V.</span>아이가 몇 살인가요?</h2>
           <p>만 나이를 고르면, 그 나이에 많이 고르는 순서대로 세 단계를 보여 드려요.</p>
           <div class="ages" id="ageTabs" role="tablist">
             <button role="tab" class="is-active" data-age="4" aria-selected="true"><b>4</b><span>Pre-K</span></button>
@@ -170,7 +188,7 @@
     <!-- FAQ -->
     <section class="section" id="faq">
       <div class="wrap faq-wrap">
-        <h2><span class="num">V.</span>자주 묻는 질문</h2>
+        <h2><span class="num">VI.</span>자주 묻는 질문</h2>
         <div class="faq">
           <details>
             <summary>어떤 책부터 시작하면 좋을까요?</summary>
@@ -217,7 +235,7 @@
     <div class="wrap footer__inner">
       <a href="#top" class="logo logo--light"><span class="logo__block">K</span><span class="logo__text">inderly</span></a>
       <nav class="footer__links" aria-label="푸터 메뉴">
-        <a href="#sets">세트</a><a href="#series">시리즈</a><a href="#shop">낱권</a><a href="#guide">나이별로 보기</a><a href="#faq">자주 묻는 질문</a>
+        <a href="#sets">세트</a><a href="#series">시리즈</a><a href="#shop">낱권</a><a href="#samples">샘플 보기</a><a href="#guide">나이별로 보기</a><a href="#faq">자주 묻는 질문</a>
       </nav>
     </div>
     <div class="wrap footer__legal">
@@ -233,6 +251,19 @@
       <button class="x" data-close aria-label="닫기">×</button>
       <div id="modalBody"></div>
     </div>
+  </div>
+
+  <!-- SAMPLE VIEWER -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="viewer__bar">
+      <span class="viewer__code" id="viewerCode"></span>
+      <h2 class="viewer__title" id="viewerTitle"></h2>
+      <span class="viewer__n" id="viewerN"></span>
+      <a class="viewer__btn" id="viewerPdf" download>PDF 받기</a>
+      <button class="viewer__btn viewer__btn--buy" id="viewerBuy">담기</button>
+      <button class="x" data-close-viewer aria-label="샘플 닫기">×</button>
+    </div>
+    <iframe id="viewerFrame" title="교재 샘플 미리 보기"></iframe>
   </div>
 
   <!-- CART DRAWER -->
