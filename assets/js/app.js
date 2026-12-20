@@ -66,7 +66,8 @@
   function won(n) { return n.toLocaleString('ko-KR') + '원'; }
   function ageText(a) { return a[0] === a[1] ? '만 ' + a[0] + '세' : '만 ' + a[0] + '~' + a[1] + '세'; }
   function ageShort(a) { return a[0] === a[1] ? String(a[0]) : a[0] + '–' + a[1]; }
-  function vars(c) { return '--c:' + c.color + ';--soft:' + c.soft; }
+  var PASTEL = { A: '#DCE8F3', C: '#DDEBDA', E: '#F5E0D8', T: '#E8DFF1', R: '#F6E9C6' };
+  function vars(c) { return '--c:' + c.color + ';--soft:' + c.soft + ';--pastel:' + PASTEL[c.letter]; }
 
   /* 시리즈 문장(紋章): 금박 선화 */
   var EMBLEM = {
@@ -93,7 +94,7 @@
   (function () {
     var tones = ['r', 'y', 'b', 'g'];
     $('#abcRow').innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (L, i) {
-      return '<li class="t-' + tones[i % 4] + '"><b>' + L + '</b>' + L.toLowerCase() + '</li>';
+      return '<li class="t-' + tones[i % 4] + '" style="--r:' + ((i * 7) % 9 - 4) + 'deg"><b>' + L + '</b>' + L.toLowerCase() + '</li>';
     }).join('');
   })();
 
@@ -166,13 +167,13 @@
     var inCart = !!cart[p.id];
     return '<article class="card" style="' + vars(c) + '">' +
       '<button class="card__cover" data-open="' + p.id + '" aria-label="' + esc(p.name) + ' 자세히 보기">' +
-        (p.priority === 'top' ? '<span class="star">Bestseller</span>' : '') + cover(p) +
+        (p.priority === 'top' ? '<span class="star"><b>Best</b>seller</span>' : '') + cover(p) +
       '</button>' +
       '<div class="card__body">' +
         '<span class="card__code">' + p.code + ' · ' + c.ko + '</span>' +
         '<h3 class="card__title"><button data-open="' + p.id + '">' + esc(p.name) + '</button></h3>' +
         '<p class="card__ko">' + esc(p.ko) + '</p>' +
-        '<p class="card__age">' + ageText(p.age) + (p.note ? ' <em>· 만 6세부터</em>' : '') + '</p>' +
+        '<p class="card__age"><span class="age age--' + p.age[0] + '">' + ageText(p.age) + '</span>' + (p.note ? ' <em>· 만 6세부터</em>' : '') + '</p>' +
         '<button class="card__sample" data-sample="' + p.id + '">샘플 10쪽 보기</button>' +
         '<div class="card__foot">' +
           '<span class="price">' + won(p.spec.price) + '</span>' +

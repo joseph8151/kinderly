@@ -571,3 +571,104 @@ body.lock { overflow: hidden; }
   .grid .cover__foot { margin-bottom: 21%; font-size: 8px; }
   .grid .cover__title { padding: 0 13% 0 20%; }
 }
+
+
+/* =========================================================
+   Kinder touch: 칠판 낙서, 가랜드, 나무 블록, 파스텔 크레용
+   ========================================================= */
+:root { --rose: #E9A99A; --butter: #EDC768; --sage: #A8C49B; --sky: #9DBEDB; --lilac: #C7B2DA; --hand: 'Gaegu', 'Nanum Myeongjo', cursive; }
+
+/* 칠판처럼: 히어로 바탕에 분필 가루 */
+.hero { background-image: radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.06), transparent 60%), radial-gradient(rgba(255,255,255,.035) 1px, transparent 1.4px); background-size: auto, 6px 6px; }
+.bunting { position: absolute; top: 22px; left: 22px; width: calc(100% - 44px); height: 70px; z-index: 1; pointer-events: none; }
+.chalk { position: absolute; inset: 0; pointer-events: none; }
+.chalk .d { position: absolute; fill: none; stroke: rgba(251,249,244,.32); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: url(#chalk); }
+.chalk text { font-family: var(--hand); font-size: 46px; font-weight: 700; fill: rgba(251,249,244,.3); stroke: none; }
+.d-sun { width: 78px; top: 128px; right: 7%; stroke: rgba(237,199,104,.55) !important; }
+.d-plane { width: 170px; top: 120px; left: 55%; }
+.d-abc { width: 140px; top: 260px; right: 30%; }
+.d-num { width: 170px; top: 112px; right: 15%; transform: rotate(-5deg); }
+.d-star1 { width: 30px; top: 120px; left: 31%; stroke: rgba(237,199,104,.6) !important; }
+.d-star2 { width: 22px; top: 330px; right: 6%; }
+.d-heart { width: 28px; bottom: 160px; right: 3.5%; stroke: rgba(233,169,154,.6) !important; }
+.d-loop { display: none; }
+.hero__inner { position: relative; z-index: 2; }
+.hero__note { margin: 18px 0 0; text-align: right; padding-right: 30px; font-family: var(--hand); font-size: 26px; color: var(--butter); transform: rotate(-3deg); }
+.hero__caption { margin-top: 10px; }
+
+/* 선반 위 나무 블록 */
+.blocks { position: relative; width: 98px; height: 96px; margin-left: 10px; align-self: flex-end; }
+.blk { position: absolute; width: 44px; height: 44px; display: grid; place-items: center; font-family: var(--latin); font-weight: 600; font-size: 26px; line-height: 1; border-radius: 4px; color: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.14), inset 0 2px 0 rgba(255,255,255,.35), 0 3px 6px rgba(0,0,0,.25); }
+.blk::after { content: ''; position: absolute; inset: 4px; border: 1.5px solid rgba(255,255,255,.5); border-radius: 2px; }
+.blk--a { left: 0; bottom: 0; background: var(--rose); }
+.blk--b { left: 48px; bottom: 0; background: var(--sky); }
+.blk--c { left: 24px; bottom: 46px; background: var(--butter); transform: rotate(-8deg); }
+
+/* 알파벳: 색색 블록 */
+.abc__row { padding-top: 26px; }
+.abc__row li { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 6px; font-style: normal; font-size: 0; transform: rotate(var(--r)); box-shadow: inset 0 -3px 0 rgba(0,0,0,.14), 0 2px 4px rgba(0,0,0,.2); }
+.abc__row li b { font-size: 19px; color: #fff; margin: 0; }
+.abc__row li.t-r { background: var(--rose); } .abc__row li.t-y { background: var(--butter); } .abc__row li.t-b { background: var(--sky); } .abc__row li.t-g { background: var(--sage); }
+
+/* 히어로 아래 차양(스캘럽) */
+.section--sets { position: relative; }
+.section--sets::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 18px; background: radial-gradient(circle at 18px 0, var(--forest) 17px, transparent 18px) repeat-x; background-size: 36px 18px; }
+
+/* 버튼과 링크: 둥글게 */
+.btn { border-radius: 999px; }
+.hero .btn { box-shadow: 0 4px 0 #8A6B32; }
+.hero .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 #8A6B32; }
+
+/* 섹션 번호 옆 크레용 물결 */
+.num::after { width: 64px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 12'%3E%3Cpath d='M2 7c6-7 10 5 16 0s10-7 16 0 10 5 16 0 9-6 12-2' fill='none' stroke='%23E9A99A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+#series .num::after { filter: hue-rotate(60deg) saturate(1.2); }
+#shop .num::after { filter: hue-rotate(160deg); }
+#samples .num::after { filter: hue-rotate(220deg); }
+#guide .num::after { filter: hue-rotate(100deg); }
+
+/* 시리즈 글자: 나무 블록 */
+.series__letter { border-radius: 12px; background: var(--c); -webkit-background-clip: border-box; background-clip: border-box; color: #FBF9F4; transform: rotate(-4deg); box-shadow: inset 0 -5px 0 rgba(0,0,0,.2), inset 0 2px 0 rgba(255,255,255,.2), 0 4px 8px rgba(27,36,32,.18); }
+
+/* 시리즈 블록: 둘레 금선 대신 흰 스티치 */
+.series__letter::before { border-radius: 12px; box-shadow: none; background: none; border: 1.5px dashed rgba(255,255,255,.45); inset: 5px; z-index: 1; }
+.series__row:nth-child(even) .series__letter { transform: rotate(4deg); }
+
+/* 낱권: 파스텔 진열대 + 바느질 테두리 */
+.card__cover { border-radius: 18px; background: radial-gradient(70% 62% at 50% 40%, #FFFFFF 0%, #FFFFFF 30%, var(--pastel) 100%); box-shadow: none; }
+.card__cover::after { inset: 9px; border: 1.5px dashed rgba(27,36,32,.14); border-radius: 12px; }
+.card__cover:hover { background: radial-gradient(70% 62% at 50% 40%, #FFFFFF 0%, #FFFFFF 38%, var(--pastel) 100%); }
+.card__cover:hover::after { border-color: rgba(27,36,32,.28); }
+.card__cover:hover .cover { transform: translateY(-10px) rotate(-2deg); }
+.star { top: 16px; left: 16px; width: 54px; height: 54px; border: 0; padding: 0; border-radius: 50%; background: var(--butter); color: #5E4429; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--latin); font-size: 10px; line-height: 1; letter-spacing: .06em; transform: rotate(-12deg); box-shadow: 0 0 0 3px rgba(237,199,104,.35), 0 3px 6px rgba(0,0,0,.12); }
+.star b { font-size: 17px; font-weight: 600; font-style: italic; letter-spacing: 0; }
+.star::before { content: '★'; font-size: 8px; margin-bottom: 1px; }
+.age { display: inline-block; padding: 1px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; color: #4E4433; }
+.age--4 { background: #F6DCD4; } .age--5 { background: #F5E6BC; } .age--6 { background: #D9E8D3; }
+
+/* 샘플 목록: 둥근 글자 블록 */
+.smp__tab i, .smp__series i { border-radius: 8px; }
+.smp__go { border-radius: 999px; }
+
+/* 칠판 섹션에도 분필 낙서 */
+.section--wall { background-image: radial-gradient(rgba(255,255,255,.03) 1px, transparent 1.4px); background-size: 6px 6px; position: relative; }
+.board__date { font-family: var(--hand) !important; font-size: 26px !important; font-style: normal !important; color: var(--butter) !important; }
+
+/* 원칙 번호: 분필 동그라미 숫자 */
+.board__list li::before { content: counter(p); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; font-family: var(--hand); font-style: normal; font-weight: 700; font-size: 26px; color: var(--forest); background: var(--rose); box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+.board__list li:nth-child(2)::before { background: var(--butter); }
+.board__list li:nth-child(3)::before { background: var(--sky); }
+
+/* 세트 카드: 파스텔 받침 */
+.set--age .set__pile { background: radial-gradient(60% 70% at 50% 55%, rgba(237,199,104,.16), transparent 70%); }
+
+@media (max-width: 860px) {
+  .chalk .d-plane, .chalk .d-abc, .chalk .d-num, .chalk .d-loop, .chalk .d-star1, .chalk .d-star2 { display: none; }
+  .d-heart { bottom: 120px; }
+  .chalk .d-sun { display: none; }
+  .d-sun { width: 54px; top: 96px; right: 6%; }
+  .bunting { top: 12px; left: 12px; width: calc(100% - 24px); height: 48px; }
+  .abc__row li { width: 24px; height: 24px; border-radius: 4px; }
+  .abc__row li b { font-size: 13px; }
+  .hero__note { text-align: center; padding: 0; font-size: 22px; }
+  .blocks { transform: scale(.8); transform-origin: bottom left; }
+}
