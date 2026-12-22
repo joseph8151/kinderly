@@ -64,6 +64,6 @@
 장바구니의 **주문 문의하기**와 하단 **알림 받기**는 Formspree로 접수됩니다.
 
 1. formspree.io에서 폼을 만들고 `https://formspree.io/f/<ID>`의 `<ID>`를 복사합니다.
-2. `assets/js/products.js`의 `window.KINDERLY_FORMSPREE_ID = '';`에 그 ID를 넣습니다.
+2. `assets/js/products.js`의 `window.KINDERLY_FORMSPREE_ID = '';`에 그 ID를 넣습니다. (현재 `myejnaoj`)
 
 주문 문의에는 이름·이메일·연락처·기관명·배송지·요청 사항과 담은 책 목록(`order`), 합계(`total`)가 함께 전달되고, 메일 제목은 `[Kinderly] 주문 문의 · 이름 (기관) · 합계`입니다. 알림 신청은 `[Kinderly] 새 책 알림 신청` 제목으로 이메일만 전달됩니다. ID가 비어 있으면 접수되지 않고 "준비 중" 안내가 뜹니다.
