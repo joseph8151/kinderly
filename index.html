@@ -236,12 +236,15 @@
     <!-- NOTE -->
     <section class="section section--paper">
       <div class="wrap">
-        <form class="note" id="newsForm">
+        <form class="note" id="newsForm" novalidate>
+          <input type="hidden" name="_subject" value="[Kinderly] 새 책 알림 신청" />
+          <input type="hidden" name="type" value="newsletter" />
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <span class="note__seal" aria-hidden="true">K</span>
           <p class="note__to">Dear Parents,</p>
           <p class="note__body">새 책이 나오면 메일로 알려 드릴게요.</p>
           <div class="note__row">
-            <input type="email" required placeholder="이메일 주소" aria-label="이메일 주소" />
+            <input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소" />
             <button class="btn" type="submit">알림 받기</button>
           </div>
           <p class="note__sign">— Kinderly</p>
@@ -299,6 +302,31 @@
         <div class="drawer__sum"><span>합계</span><strong id="cartTotal">0원</strong></div>
         <p class="drawer__note" id="cartBundle"></p>
         <button class="btn btn--block" id="checkout">주문 문의하기</button>
+      </div>
+      <form class="order" id="orderForm" hidden novalidate>
+        <button type="button" class="order__back" id="orderBack">← 장바구니로</button>
+        <p class="order__lead">담은 책 목록이 함께 전달됩니다. 확인 후 <b>입금 안내와 배송 일정</b>을 연락드려요. 기관 주문은 견적서를 보내 드립니다.</p>
+        <ul class="order__sum" id="orderSum"></ul>
+        <input type="hidden" name="_subject" id="orderSubject" value="[Kinderly] 주문 문의" />
+        <input type="hidden" name="type" value="order" />
+        <input type="hidden" name="order" id="orderText" />
+        <input type="hidden" name="total" id="orderTotal" />
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="f"><span>이름 <i>*</i></span><input name="name" required autocomplete="name" /></label>
+        <label class="f"><span>이메일 <i>*</i></span><input type="email" name="email" required autocomplete="email" /></label>
+        <label class="f"><span>연락처 <i>*</i></span><input type="tel" name="phone" required autocomplete="tel" placeholder="010-0000-0000" /></label>
+        <label class="f"><span>기관명 <em>학원·학교 주문일 때</em></span><input name="organization" autocomplete="organization" /></label>
+        <label class="f"><span>배송지</span><input name="address" autocomplete="street-address" /></label>
+        <label class="f"><span>요청 사항</span><textarea name="message" rows="3" placeholder="수량 조정, 세금계산서, 희망 배송일 등"></textarea></label>
+        <label class="f-check"><input type="checkbox" name="consent" value="동의" required /> <span>주문 안내를 위해 이름·연락처·이메일·배송지를 수집하고, 안내가 끝나면 파기하는 데 동의합니다. <i>*</i></span></label>
+        <p class="order__err" id="orderErr" role="alert"></p>
+        <button class="btn btn--block" type="submit" id="orderSubmit">문의 보내기</button>
+      </form>
+      <div class="order order--done" id="orderDone" hidden>
+        <span class="note__seal order__seal" aria-hidden="true">K</span>
+        <h3>문의가 접수됐어요</h3>
+        <p>보내 주신 이메일로 곧 연락드릴게요.<br />감사합니다.</p>
+        <button type="button" class="btn" data-close-cart>계속 둘러보기</button>
       </div>
     </aside>
   </div>

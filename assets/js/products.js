@@ -211,3 +211,7 @@ window.KINDERLY_SETS = [
 
 /* 배송비: 이 금액 이상이면 무료 */
 window.KINDERLY_SHIPPING = { fee: 3500, freeOver: 100000 };
+
+// Formspree 폼 ID (https://formspree.io/f/<ID> 의 <ID> 부분).
+// 주문 문의와 새 책 알림 신청이 모두 이 폼으로 접수되고, 제목(_subject)으로 구분됩니다.
+window.KINDERLY_FORMSPREE_ID = '';

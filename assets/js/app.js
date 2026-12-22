@@ -388,7 +388,7 @@
     try { localStorage.setItem('kinderly-cart', JSON.stringify(cart)); } catch (e) { /* ignore */ }
   }
   function cartCount() {
-    return Object.keys(cart).reduce(function (n, k) { return n + cart[k]; }, 0);
+    return Object.keys(cart).reduce(function (n, k) { return item(k) ? n + cart[k] : n; }, 0);
   }
   function addToCart(id) {
     cart[id] = (cart[id] || 0) + 1;
@@ -429,6 +429,7 @@
     renderGrid();
   }
   function openCart() {
+    orderView('cart');
     $('#drawer').hidden = false;
     document.body.classList.add('lock');
     $('#drawer .x').focus();
@@ -498,13 +499,87 @@
     });
   });
 
+  /* ---------- Formspree ---------- */
+  var FORM_ID = window.KINDERLY_FORMSPREE_ID;
+  function sendForm(form) {
+    if (!FORM_ID) return Promise.reject(new Error('문의 접수 준비 중이에요. 잠시 뒤 다시 시도해 주세요.'));
+    return fetch('https://formspree.io/f/' + FORM_ID, {
+      method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.ok) return d;
+        var msg = d.errors && d.errors.length ? d.errors.map(function (x) { return x.message; }).join(' ') : '';
+        throw new Error(msg || '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      });
+    }, function () { throw new Error('인터넷 연결을 확인하고 다시 시도해 주세요.'); });
+  }
+  function firstInvalid(form) {
+    return $$('input, textarea', form).filter(function (el) { return !el.checkValidity(); })[0];
+  }
+
+  function orderLines() {
+    var total = 0;
+    var lines = Object.keys(cart).filter(function (k) { return item(k); }).map(function (id) {
+      var it = item(id), sum = it.price * cart[id];
+      total += sum;
+      return { code: it.code, name: it.name, qty: cart[id], sum: sum };
+    });
+    var ship = !lines.length || total >= SHIP.freeOver ? 0 : SHIP.fee;
+    return { lines: lines, total: total + ship, ship: ship };
+  }
+  function orderView(v) {
+    $('#cartItems').hidden = v !== 'cart';
+    $('.drawer__foot').hidden = v !== 'cart';
+    $('#orderForm').hidden = v !== 'form';
+    $('#orderDone').hidden = v !== 'done';
+    $('#cartTitle').textContent = v === 'cart' ? '장바구니' : '주문 문의';
+  }
   $('#checkout').addEventListener('click', function () {
-    toast('주문 문의는 결제·문의 시스템을 연결한 뒤 열립니다.');
+    var o = orderLines();
+    if (!o.lines.length) return;
+    $('#orderSum').innerHTML = o.lines.map(function (l) {
+      return '<li><span>' + esc(l.code) + ' ' + esc(l.name) + ' × ' + l.qty + '</span><b>' + won(l.sum) + '</b></li>';
+    }).join('') + '<li class="tot"><span>합계' + (o.ship ? ' (배송비 ' + won(o.ship) + ' 포함)' : ' · 무료배송') + '</span><b>' + won(o.total) + '</b></li>';
+    $('#orderText').value = o.lines.map(function (l) {
+      return l.code + ' ' + l.name + ' x ' + l.qty + ' = ' + won(l.sum);
+    }).join('\n') + (o.ship ? '\n배송비 ' + won(o.ship) : '\n무료배송');
+    $('#orderTotal').value = won(o.total);
+    $('#orderErr').textContent = '';
+    orderView('form');
+    $('#orderForm input[name=name]').focus();
   });
+  $('#orderBack').addEventListener('click', function () { orderView('cart'); $('#checkout').focus(); });
+  $('#orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, bad = firstInvalid(f), btn = $('#orderSubmit');
+    if (bad) {
+      $('#orderErr').textContent = bad.type === 'checkbox' ? '개인정보 수집에 동의해 주세요.'
+        : bad.type === 'email' && bad.value ? '이메일 주소를 확인해 주세요.' : '* 표시한 칸을 채워 주세요.';
+      bad.focus();
+      return;
+    }
+    $('#orderSubject').value = '[Kinderly] 주문 문의 · ' + f.name.value + (f.organization.value ? ' (' + f.organization.value + ')' : '') + ' · ' + $('#orderTotal').value;
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    $('#orderErr').textContent = '';
+    sendForm(f).then(function () {
+      f.reset();
+      cart = {}; save(); updateCart();
+      orderView('done');
+      $('#orderDone .btn').focus();
+    }, function (err) {
+      $('#orderErr').textContent = err.message;
+    }).then(function () { btn.disabled = false; btn.textContent = '문의 보내기'; });
+  });
+
   $('#newsForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    e.target.reset();
-    toast('알림 신청은 메일 발송 시스템을 연결한 뒤 열립니다.');
+    var f = e.target, bad = firstInvalid(f), btn = $('button', f);
+    if (bad) { toast('이메일 주소를 확인해 주세요.'); bad.focus(); return; }
+    btn.disabled = true;
+    sendForm(f).then(function () {
+      f.reset();
+      toast('알림 신청이 완료됐어요. 새 책이 나오면 메일로 알려 드릴게요.');
+    }, function (err) { toast(err.message); }).then(function () { btn.disabled = false; });
   });
 
   /* ---------- Init ---------- */

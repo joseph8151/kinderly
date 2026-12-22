@@ -672,3 +672,33 @@ body.lock { overflow: hidden; }
   .hero__note { text-align: center; padding: 0; font-size: 22px; }
   .blocks { transform: scale(.8); transform-origin: bottom left; }
 }
+
+
+/* ---------- 주문 문의 폼 (Formspree) ---------- */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.order { flex: 1; overflow: auto; padding: 18px 32px 30px; }
+.order[hidden] { display: none; }
+.order__back { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; letter-spacing: .04em; color: var(--ink-3); cursor: pointer; }
+.order__back:hover { color: var(--ink); }
+.order__lead { margin: 14px 0 16px; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); }
+.order__lead b { font-weight: 500; color: var(--ink); }
+.order__sum { list-style: none; margin: 0 0 22px; padding: 12px 16px; background: var(--ivory); border: 1px dashed var(--line); border-radius: 12px; font-size: 13px; color: var(--ink-2); }
+.order__sum li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.order__sum li b { font-weight: 400; white-space: nowrap; }
+.order__sum .tot { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--hair); color: var(--ink); }
+.order__sum .tot b { font-weight: 600; font-size: 15px; }
+.f { display: block; margin-bottom: 14px; }
+.f span { display: block; font-size: 12.5px; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 4px; }
+.f i, .f-check i { font-style: normal; color: #B3544A; }
+.f em { font-style: normal; font-size: 11.5px; color: var(--ink-3); margin-left: 4px; }
+.f input, .f textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 11px 14px; font: inherit; font-size: 15px; font-weight: 300; color: var(--ink); outline: 0; resize: vertical; transition: border-color .2s, box-shadow .2s; }
+.f input:focus, .f textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(237,199,104,.25); }
+.f-check { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 6px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); cursor: pointer; }
+.f-check input { margin-top: 3px; accent-color: var(--forest); }
+.order__err { min-height: 1.4em; margin: 6px 0 10px; font-size: 13px; color: #B3544A; }
+.order--done { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 60px; }
+.order--done[hidden] { display: none; }
+.order__seal { position: static; margin: 0 0 22px; }
+.order--done h3 { font-family: var(--kr-serif); font-size: 24px; margin: 0 0 10px; }
+.order--done p { margin: 0 0 28px; color: var(--ink-2); line-height: 1.8; }
+.drawer__items[hidden], .drawer__foot[hidden] { display: none; }
