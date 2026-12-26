@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..', '..');
 global.window = {};
-require(path.join(ROOT, 'assets/js/products.js'));
+require(path.join(__dirname, 'legacy-products.js')); // 이전 카탈로그(50권) 데이터
 const CATS = window.KINDERLY_CATEGORIES, PRODUCTS = window.KINDERLY_PRODUCTS, SPECS = window.KINDERLY_SPECS;
 const { A, seed } = require('./activities');
 const { icon } = require('./icons');

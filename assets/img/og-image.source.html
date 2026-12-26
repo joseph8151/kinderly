@@ -1,23 +1,27 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<!-- Kinderly 링크 미리보기 이미지 원본. 1200x630으로 캡처해 og-image.jpg로 저장 -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+<!doctype html>
+<!-- 카카오톡·SNS 미리보기 이미지 원본 (1200×630). 수정 후 README의 방법으로 og-image.jpg를 다시 만듭니다. -->
+<html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{width:1200px;height:630px;overflow:hidden;margin:0}
-.og{position:relative;width:1200px;height:630px;background:var(--forest);color:var(--ivory);background-image:radial-gradient(700px 420px at 78% 35%,rgba(217,192,138,.12),transparent 70%)}
-.og::before{content:'';position:absolute;inset:20px;border:1px solid rgba(217,192,138,.3)}
-.copy{position:absolute;left:84px;top:96px;width:560px}
-.logo{gap:12px} .logo__text{color:var(--ivory)} .logo__block{color:var(--gold-lt);border-color:var(--gold-lt)}
-.for{margin:56px 0 18px;font-family:var(--latin);font-style:italic;font-size:26px;color:var(--gold-lt)}
-h1{font-family:var(--kr-serif);font-size:58px;line-height:1.3;letter-spacing:-.02em}
-.kr{margin-top:30px;font-size:15px;letter-spacing:.32em;color:rgba(251,249,244,.6)}
-.url{position:absolute;left:84px;bottom:58px;font-family:var(--latin);font-style:italic;font-size:22px;color:rgba(217,192,138,.8)}
-.shelf{position:absolute;right:70px;bottom:96px;height:auto;padding:0}
-</style></head><body><div class="og">
-<div class="copy"><span class="logo"><span class="logo__block">K</span><span class="logo__text">inderly</span></span>
-<p class="for">Workbooks for Ages Four to Six</p>
-<h1>아이의 첫 교실을 위한<br><span class="mark">작은 서재</span></h1>
-<p class="kr">국제학교 · 영어유치원 워크북 50권</p></div>
-<p class="url">kinderlyprep.com</p>
-<div class="shelf"><div class="vol" style="--c:#46324F;--h:300px;--w:44px"><span class="vol__code">T-03</span><span class="vol__title">Spatial Reasoning Jr.</span><span class="vol__mark">K</span></div><div class="vol" style="--c:#6B2A26;--h:336px;--w:52px"><span class="vol__code">E-01</span><span class="vol__title">Advanced Phonics</span><span class="vol__mark">K</span></div><div class="vol" style="--c:#233D2F;--h:314px;--w:48px"><span class="vol__code">C-06</span><span class="vol__title">Cambridge Early Years 3</span><span class="vol__mark">K</span></div><div class="vol" style="--c:#1F2F4A;--h:356px;--w:60px"><span class="vol__code">A-04</span><span class="vol__title">MAP Growth Kindergarten</span><span class="vol__mark">K</span></div><div class="vol" style="--c:#7A5A26;--h:322px;--w:46px"><span class="vol__code">R-01</span><span class="vol__title">Pre-K to Kindergarten</span><span class="vol__mark">K</span></div><div class="vol" style="--c:#1F2F4A;--h:340px;--w:50px"><span class="vol__code">A-01</span><span class="vol__title">Star Early Literacy</span><span class="vol__mark">K</span></div><div class="bookend"></div></div>
-</div></body></html>
+html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:radial-gradient(70% 90% at 82% 40%,#DFE9D0 0%,rgba(223,233,208,0) 70%),#FBF8F1;font-family:'Noto Sans KR',sans-serif;color:#2E3530;display:flex;align-items:center;padding:0 80px;box-sizing:border-box;position:relative}
+.l{width:560px}
+.logo{font-family:Fraunces,serif;font-size:34px;color:#3B5237}
+h1{font-family:'Gowun Batang',serif;font-size:64px;line-height:1.25;margin:26px 0 0;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#4E6A48}
+ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:auto auto;gap:14px 30px;font-size:22px}
+li{display:flex;align-items:center;gap:10px}
+li::before{content:'';width:24px;height:24px;border-radius:50%;background:#DFE9D0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E6A48' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/16px no-repeat}
+.r{position:absolute;right:70px;top:50%;transform:translateY(-50%);width:520px;height:520px}
+.r .cv{position:absolute;width:250px;filter:drop-shadow(0 18px 22px rgba(62,72,58,.24))}
+.a{left:10px;top:110px;transform:rotate(-9deg)}
+.b{left:270px;top:110px;transform:rotate(8deg)}
+.c{left:135px;top:70px;transform:rotate(-1deg);z-index:2}
+</style></head><body>
+<div class="l"><div class="logo">Kinderly</div><h1>우리 아이를 위한<br><em>특별한 한 권</em></h1>
+<ul><li>전 상품 무료 제본</li><li>전 상품 무료 배송</li><li>풀컬러 PDF 원본 제공</li><li>아이 이름 맞춤형 표지</li></ul></div>
+<div class="r" id="r"></div>
+<script src="../js/catalog.js"></script><script src="../js/art.js"></script>
+<script>var A=KinderlyArt,c={};KINDERLY_CATEGORIES.forEach(x=>c[x.id]=x);var B=id=>KINDERLY_BOOKS.filter(b=>b.id===id)[0];
+document.getElementById('r').innerHTML=A.cover(B('hangul-start'),c.hangul).replace('class="cv"','class="cv a"')+A.cover(B('phonics-sound'),c.phonics).replace('class="cv"','class="cv b"')+A.cover(B('math-number'),c.math,{name:'서윤'}).replace('class="cv"','class="cv c"');</script>
+</body></html>
